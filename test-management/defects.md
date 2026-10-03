@@ -11,7 +11,7 @@ Each defect stays in this register until it is fixed. A defect is never deleted;
 
 **Types:** `product` (the app does not meet a requirement), `testware`, `environment`, `documentation`. Only `product` defects count against the exit criteria of the product. **Status:** `open`, `accepted`, `fixed`, `withdrawn`. `accepted` needs the owner's decision and its date next to it; none is recorded yet. On 2026-10-03 the owner said that known defects are accepted for now and that a recorded defect is worth more than a loosened check; this is not a decision per defect, so all defects are `open`. **Severity** is not set: the strategy does not define a scale yet.
 
-First seen in [run 2026-10-03-02](runs/2026-10-03-02), the first run of the case files; unchanged in [run 2026-10-03-03](runs/2026-10-03-03). Both runs failed the same cases in E-003 and E-004. For each case, the expected and the actual links are in the table of run 2026-10-03-02.
+D-017 was first seen with LinkLab on an emulator and is confirmed by [run 2026-10-03-04](runs/2026-10-03-04), where the code-level cases ran on Android 9 (E-007). D-001 to D-016: first seen in [run 2026-10-03-02](runs/2026-10-03-02), the first run of the case files; unchanged in [run 2026-10-03-03](runs/2026-10-03-03). Both runs failed the same cases in E-003 and E-004. For each case, the expected and the actual links are in the table of run 2026-10-03-02.
 
 | ID | Type | Requirement | Status | The defect | Failing cases (E-003 and E-004) |
 |---|---|---|---|---|---|
@@ -31,7 +31,7 @@ First seen in [run 2026-10-03-02](runs/2026-10-03-02), the first run of the case
 | D-014 | product | R-058 | withdrawn | a number written with Arabic-Indic digits is not linked | C-NG-029 |
 | D-015 | product | R-059 | withdrawn | a no-break space between digit groups ends the link | C-CC-006 |
 | D-016 | product | R-060 | withdrawn | a tab between digit groups ends the link | C-CC-007 |
-| D-017 | product | R-043 | open | on Android 9 (API 28) a `tel:` value followed by U+202E is linked (`+4930123`); on Android 13 (API 33) and in the JVM tests (sdk 34) it is not. The cause is not known: `SpikeLinkify.kt` has no rule for the character, so the result depends on the platform | C-CC-001 (E-005, LinkLab observation of 2026-10-03; the code-level run on API 28 does not exist yet) |
+| D-017 | product | R-043 | open | on Android 9 (API 28) a `tel:` value followed by U+202E is linked (`+4930123`); on Android 13 (API 33) and in the JVM tests (sdk 34) it is not. The cause is not known: `SpikeLinkify.kt` has no rule for the character, so the result depends on the platform | C-CC-001 in E-007 ([run 2026-10-03-04](runs/2026-10-03-04)); also seen with LinkLab on E-005 |
 
 ## Withdrawn
 

@@ -42,7 +42,7 @@ When a run shows that something recorded here changes a result (two image types 
 
 ## An emulator
 
-An emulator is an environment like a phone. Its platform is `emulator`. The run page names it as "Android Emulator" with the virtual device name and the system image where a phone has a device model. An emulator can reach every API level from 19 to 36, which is the main gap below, and its configuration can be reproduced. That the device run (`phonectl` and the fixture install) works on an emulator has not been tried.
+An emulator is an environment like a phone. Its platform is `emulator`. The run page names it as "Android Emulator" with the virtual device name and the system image where a phone has a device model. An emulator can reach every API level from 19 to 36, which is the main gap below, and its configuration can be reproduced. That the device run (`phonectl` and the fixture install) works on an emulator has not been tried. The two emulators of this fork run from AVDs on `T:\Android\avd` with the system images under `O:\android-sdk`; they use the plain AOSP (`default`) image, not Google APIs or Play. The image type is a recorded fact of the run and not part of the ID.
 
 ## The environments
 
@@ -50,8 +50,11 @@ An emulator is an environment like a phone. Its platform is `emulator`. The run 
 |---|---|---|---|---|---|---|
 | E-001 | physical phone | 13 (33) | Fossify Phone | the device run, driven by `phonectl` | `device`, `manual` | partly: the 50 fixture entries ran in [run 2026-10-03-01](../Test-Evidence-2026-10-03-01-Full-Run-Flags), before the case format; none of the 26 `device` and `manual` cases is executed as a case |
 | E-002 | physical phone | 13 (33) | Linphone (a SIP client) | the device run | `device`, `manual` | not covered; planned |
-| E-003 | desktop JVM | 14 (34), simulated | none | Robolectric 4.11.1 with `@Config(sdk = [34])` | `code` | covered: [run 2026-10-03-02](runs/2026-10-03-02) |
-| E-004 | physical phone | 13 (33) | none | the instrumented test runner (`AndroidJUnitRunner`) | `code` | covered: [run 2026-10-03-02](runs/2026-10-03-02) |
+| E-003 | desktop JVM | 14 (34), simulated | none | Robolectric 4.11.1 with `@Config(sdk = [34])` | `code` | covered: [run 2026-10-03-04](runs/2026-10-03-04) |
+| E-004 | physical phone | 13 (33) | none | the instrumented test runner (`AndroidJUnitRunner`) | `code` | covered: [run 2026-10-03-04](runs/2026-10-03-04) |
+| E-005 | emulator `lab28`, AOSP image (`system-images;android-28;default;x86_64`) | 9 (28) | none | LinkLab batch (an observation, outside the three levels); the instrumented runner is planned | `code` (planned) | partly: the LinkLab batch ran on 2026-10-03 (115 code cases, 851 records) and showed D-017; the instrumented run has not been done |
+| E-006 | emulator `lab24`, AOSP image (`system-images;android-24;default;x86_64`) | 7 (24) | none | LinkLab batch; the instrumented runner is planned | `code` (planned) | not covered; planned. The AVD exists. There is no text classifier before API 26, so those probes are expected to be recorded as `skipped`. |
+| E-007 | desktop JVM | 9 (28), simulated | none | Robolectric 4.11.1 with `@Config(sdk = [28])` (`RequirementCasesApi28Test`) | `code` | covered: [run 2026-10-03-04](runs/2026-10-03-04). 88 normal cases pass; 27 known-difference cases fail, the 26 of E-003 and `C-CC-001` (D-017). |
 
 Sources: Robolectric 4.11.1 and `sdk = [34]` are read from `gradle/libs.versions.toml` and the test classes. The instrumented runner is read from `app/build.gradle.kts`. Android 13 (API 33) on the Fairphone FP4 was read from the device on 2026-10-03. Fossify Phone as the default dialer is recorded in the tooling profile of the phone; its version is not recorded.
 
