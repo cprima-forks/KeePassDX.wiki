@@ -3,7 +3,7 @@
 > **Last verified:** 2026-10-02  
 > **Issues:** fork #2
 
-**Read at:** fork commit `52561b5e6` (`fork-tools/`, `justfile`), one real run on Windows 11 on 2026-10-02.
+**Read at:** fork commit `52561b5e6` (`cprima-fork/tools/`, `justfile`), one real run on Windows 11 on 2026-10-02.
 
 How to set up, check and use the build environment of this fork. Everything here was run once on one machine. Where something was not run, it says so.
 
@@ -39,7 +39,7 @@ The setup script refuses to install when the target drive has less than 6 GB fre
 ## Set up
 
 1. Install PowerShell 7, JDK 21 and `just`.
-2. Copy `fork-tools/.env.example` to `fork-tools/.env` and set:
+2. Copy `cprima-fork/tools/.env.example` to `cprima-fork/tools/.env` and set:
 
    | Variable | Meaning |
    |---|---|
@@ -52,7 +52,7 @@ The setup script refuses to install when the target drive has less than 6 GB fre
    Use forward slashes and double quotes around every value. `just` rejects unquoted values with spaces. `.env` is git-ignored.
 3. Look at what would be installed: `just fork dry`. It changes nothing.
 4. Install the missing SDK packages by running the script directly:
-   `pwsh fork-tools/Setup-AndroidBuild.ps1 -AcceptLicenses -WriteLocalProperties`
+   `pwsh cprima-fork/tools/Setup-AndroidBuild.ps1 -AcceptLicenses -WriteLocalProperties`
    Licenses are never accepted unless you pass `-AcceptLicenses`. The script is idempotent: a second run installs nothing.
    Passing flags through `just fork setup` was **not tested**.
 5. Optional: create `<GRADLE_HOME>/gradle.properties` by hand with

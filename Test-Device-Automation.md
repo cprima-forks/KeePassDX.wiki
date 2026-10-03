@@ -3,7 +3,7 @@
 > **Last verified:** 2026-10-03  
 > **Issues:** fork [#10](https://github.com/cprima-forks/KeePassDX/issues/10), fork [#12](https://github.com/cprima-forks/KeePassDX/issues/12), fork [#13](https://github.com/cprima-forks/KeePassDX/issues/13)
 
-How the fork tests the `tel:` link feature on a real phone without a person tapping: what runs where, what a run does, what it writes, and what it will not do. It describes what exists in `test-fixtures/tel/` and `fork-tools/phonectl/` on the branch `feature/1852-tel-scheme`. For the levels around it see [Test management](Test-Management).
+How the fork tests the `tel:` link feature on a real phone without a person tapping: what runs where, what a run does, what it writes, and what it will not do. It describes what exists in `cprima-fork/test-fixtures/tel/` and `cprima-fork/tools/phonectl/` on the branch `feature/1852-tel-scheme`. For the levels around it see [Test management](Test-Management).
 
 ## What it is for
 
@@ -13,12 +13,12 @@ Levels 1 and 2 test text in, links out. They cannot show a tap, a long-press sel
 
 | Part | Where | Job |
 |---|---|---|
-| fixture | `test-fixtures/tel/kp-test-tel.kdbx`, `fixture-spec.json` | the 50 entries and, per entry, the scenarios and the expected result |
-| phonectl | `fork-tools/phonectl/` | a small Java program that runs on the phone (`app_process`, no app, no root) and answers as JSON |
-| runner | `test-fixtures/tel/ui_test.py`, `device.py` | drives the phone through phonectl, judges, writes the report |
+| fixture | `cprima-fork/test-fixtures/tel/kp-test-tel.kdbx`, `fixture-spec.json` | the 50 entries and, per entry, the scenarios and the expected result |
+| phonectl | `cprima-fork/tools/phonectl/` | a small Java program that runs on the phone (`app_process`, no app, no root) and answers as JSON |
+| runner | `cprima-fork/test-fixtures/tel/ui_test.py`, `device.py` | drives the phone through phonectl, judges, writes the report |
 | object repository | `repository/*.json` | what the runner knows about screens and elements: systems, screens, elements, lists |
 | environment profile | `environments/<name>.json` | the phone: default apps, expected lists (for example the apps in the chooser) |
-| publishing | `fork-tools/publish_png.py` | cropped, metadata-stripped copies of the screenshots |
+| publishing | `cprima-fork/tools/publish_png.py` | cropped, metadata-stripped copies of the screenshots |
 
 ### phonectl
 
@@ -26,7 +26,7 @@ Why not `adb` alone: the clipboard is not readable with `service call` on Androi
 
 Commands: `clip-get`, `clip-set`, `shot DIR NAME`, `focus`, `env PACKAGE...`, `tree [windows]`, `tap`, `swipe`, `long-press`, `key`, `text`, `quit`, `serve NAME`.
 
-In server mode (`serve`) it listens on an abstract local socket; the host reaches it with `adb forward tcp:0 localabstract:NAME`. A command then costs milliseconds, not a process start: `focus` about 4 ms, `tree` 70 to 130 ms. Answers are JSON lines; a screenshot comes back as inline PNG bytes. Built with `build.py` (javac `--release 8` plus d8); the paths of the JDK and SDK come from `fork-tools/.env`, which is never committed.
+In server mode (`serve`) it listens on an abstract local socket; the host reaches it with `adb forward tcp:0 localabstract:NAME`. A command then costs milliseconds, not a process start: `focus` about 4 ms, `tree` 70 to 130 ms. Answers are JSON lines; a screenshot comes back as inline PNG bytes. Built with `build.py` (javac `--release 8` plus d8); the paths of the JDK and SDK come from `cprima-fork/tools/.env`, which is never committed.
 
 ## What a run does
 
@@ -64,7 +64,7 @@ Rules:
 
 ## What a run writes
 
-A folder `test-fixtures/tel/runs/<date>-<time>-<id>/` (git-ignored; run evidence is published only in this wiki, when asked):
+A folder `cprima-fork/test-fixtures/tel/runs/<date>-<time>-<id>/` (git-ignored; run evidence is published only in this wiki, when asked):
 
 - a screenshot per step, `NAME.png`
 - `NAME.png.raw.json`: the raw answer of phonectl, also left on the phone
@@ -76,7 +76,7 @@ Whether to crop is not decided; the crop step can be left out.
 
 ## How to run
 
-From `test-fixtures/tel/`, with the phone connected, unlocked, USB debugging on and `fork-tools/.env` filled:
+From `cprima-fork/test-fixtures/tel/`, with the phone connected, unlocked, USB debugging on and `cprima-fork/tools/.env` filled:
 
 ```
 uv run python ui_test.py --environment cprima-dev                  # all 50 entries
@@ -95,7 +95,7 @@ On the FP4, one entry: 390 s at first (separate `adb` calls, fixed sleeps), 73 s
 
 - No names, accounts, serial numbers or private paths in anything committed or published. The fixture holds only example data.
 - The harvest dumps of the phone's screens (`repository/harvest/_dumps/`) are git-ignored.
-- `fork-tools/.env` is never committed.
+- `cprima-fork/tools/.env` is never committed.
 
 ## Limits
 

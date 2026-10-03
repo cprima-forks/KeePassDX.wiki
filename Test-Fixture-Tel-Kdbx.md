@@ -44,7 +44,7 @@ The `ctl-` entries are controls: values whose behaviour is known and should not 
 3. The script empties the element `Meta/HeaderHash`. Saving with pykeepass renews the file header but keeps the old hash, and KeePassDX then refuses to load the file ("Could not load the database").
 
 Source in the fork repository, at commit `4744a01e3`:
-[`test-fixtures/tel/kp-test-tel.kdbx`](https://github.com/cprima-forks/KeePassDX/blob/4744a01e3/test-fixtures/tel/kp-test-tel.kdbx), with `populate.py`, `check_headerhash.py` and a README in the same folder.
+[`cprima-fork/test-fixtures/tel/kp-test-tel.kdbx`](https://github.com/cprima-forks/KeePassDX/blob/4744a01e3/cprima-fork/test-fixtures/tel/kp-test-tel.kdbx), with `populate.py`, `check_headerhash.py` and a README in the same folder.
 
 ## What is not in it yet
 

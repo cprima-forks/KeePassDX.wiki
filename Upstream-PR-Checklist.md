@@ -72,4 +72,4 @@ Use the boxes as the pre-PR checklist.
 
 ## Not for the PR
 
-Fork-only material must stay out of the PR diff: `FORK-WORKFLOW.md`, `docs/`, `test-fixtures/`, `fork-tools/`. See [FORK-WORKFLOW.md](Fork-Workflow).
+Fork-only material must stay out of the PR diff: `FORK-WORKFLOW.md`, `docs/`, `cprima-fork/test-fixtures/`, `cprima-fork/tools/`. See [FORK-WORKFLOW.md](Fork-Workflow).
