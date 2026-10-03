@@ -67,13 +67,14 @@ that receive the value.
 The initial vision is deliberately narrow:
 
 - explicit `tel:` values in the URL field;
+- local numbers and the RFC 3966 parameters `ext`, `isub` and `phone-context`;
 - a link that represents the phone value, not a change to the stored entry;
 - hand-off to Android's phone handler, with no call placed by KeePassDX;
 - ordinary web and e-mail links continuing to work as before;
 - no network service, contact synchronization, or new permission required.
 
 Other fields and other schemes such as `sms:`, `callto:`, and `sip:` may be considered separately.
-Numbers written in E.123-style groups, local numbers, and URI parameters are possible extensions;
+Numbers written in E.123-style groups are a possible extension;
 they are not implied by this vision's initial scope. Any such extension must preserve the same
 privacy, control, and conservative-recognition principles.
 
