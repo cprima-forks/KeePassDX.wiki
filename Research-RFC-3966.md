@@ -1,12 +1,13 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-03  
 > **Issues:** fork #4, upstream #1852
 
 Research notes. Nothing here is a decision or a recommendation.
 
 - Document: RFC 3966, H. Schulzrinne, December 2004, Standards Track, obsoletes RFC 2806.
 - Source: <https://www.rfc-editor.org/rfc/rfc3966.txt>, read in full on 2026-10-02 (955 lines, SHA-256 `38d9aeec48d7f07120bd603f70b2da478218ffd3356eb362a651a31d0ff816bd`).
+- Errata: <https://errata.rfc-editor.org/search/?rfc_number=3966>, read on 2026-10-03 (four entries, see section 11).
 - Every statement below was read in that text. Section numbers refer to the RFC. Quoted words are the RFC's.
 
 ## 1. Purpose (section 1)
@@ -17,6 +18,8 @@ Research notes. Nothing here is a decision or a recommendation.
 - The URI does not specify call type (voice, fax, data).
 
 ## 2. Syntax (section 3)
+
+The rules are copied as published. Two of them have errata (section 11): `phonedigit` and `isdn-subaddress`.
 
 ```
 telephone-uri        = "tel:" telephone-subscriber
@@ -58,6 +61,10 @@ Consequences of the grammar, read from the rules above:
 - A global number is `+` followed by digits and visual separators, with at least one digit.
 - `global-number-digits` is built from `phonedigit`, which has no hex letters, `*` or `#`. Only `local-number-digits` uses `phonedigit-hex`.
 - The ABNF contains no space character. A space is not in `visual-separator`, `phonedigit`, `unreserved` or `reserved`.
+- The `phone-context` value is a `descriptor`: a `domainname` or `global-number-digits`. Read from the rules, not tested:
+  - valid: `+49-2774`, `+492774`, `example.com`;
+  - not valid: `02774` (no `+`, and as a domain name the last label, the `toplabel`, must begin with a letter) and `(0)2774` (begins with a bracket; a bracket is allowed only after the `+`).
+- The grammar sets no limit on the number of digits.
 
 Other rules in section 3:
 
@@ -98,8 +105,10 @@ Two `tel` URIs are equivalent if:
 
 - Unique only within an area or network part (PBX, state, carrier, country).
 - "Local numbers SHOULD NOT be used unless there is no way to represent the number as a global number."
-- A local number MUST have a `phone-context` that identifies its scope. The context is either initial digits of a global number (for example `+33`) or a domain name (for example `houston.example.com`). It is not a prefix that turns the number into an E.164 number.
-- A recipient that only identifies need not understand the context. A recipient that places a call MUST understand it.
+- "Local numbers MUST have a 'phone-context' parameter that identifies the scope of their validity."
+- The context is either initial digits of a global number or a domain name. The RFC's examples are `+33`, `+1-914-555` and `houston.example.com`. A country code alone is therefore not required: the example `+1-914-555` holds a country code, an area code and an exchange.
+- "The parameter value is defined by the assignee of the local number. It does NOT indicate a prefix that turns the local number into a global (E.164) number."
+- A recipient that only identifies need not understand the context. "If a recipient of the URI intends to place a call to the local number, it MUST understand the context and be able to place calls within that context."
 
 ## 5. Parameters (sections 5.2 to 5.4)
 
@@ -141,8 +150,21 @@ Covers translation of `tel` URIs by SIP proxies and dial plans. It is not about 
 
 References to carrier selection, dial context, fax and modem URIs, post-dial strings and pause characters were removed. The syntax now conforms to RFC 2396.
 
+## 11. Errata
+
+Four entries, read on 2026-10-03 at the RFC Editor's errata page.
+
+| ID | Status | Section | Says |
+|---|---|---|---|
+| 202 | Verified | 5.1.5 | editorial: "+1-212-555-1 would not be a valid global context" should read "+1-212-555-01 …" |
+| 203 | Verified | 3 | `isdn-subaddress = ";isub=" 1*uric` should read `1*paramchar` |
+| 4376 | Held for document update | 3 | `phonedigit = DIGIT / [ visual-separator ]` should read `DIGIT / visual-separator`; the optional brackets make the rule match nothing |
+| 702 | Held for document update | 12 | the IANA section does not say that the `fax` and `modem` URI schemes of RFC 2806 are deprecated |
+
+Erratum 4376 is the reason a `phonedigit` is read in this page as exactly one digit or one separator, never empty.
+
 ## Not covered
 
 - E.123 was read later, see [Research-E123](Research-E123).
 - The other documents the RFC refers to (E.161, E.164, RFC 2396, RFC 3261 and others) were not read.
-- Later RFCs that update RFC 3966, and errata, were not checked.
+- Later RFCs that update RFC 3966 were not checked.

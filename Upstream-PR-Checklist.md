@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork #5
 
 Requirements for a pull request to upstream [Kunzisoft/KeePassDX](https://github.com/Kunzisoft/KeePassDX), taken from upstream's `CONTRIBUTING.md` (as of `develop` at `f799098c9`, read 2026-10-02). If the two differ, upstream's file wins.

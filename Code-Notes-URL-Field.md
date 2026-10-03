@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork #5, upstream #1852
 
 Code reading notes. Nothing here is a decision or a recommendation.

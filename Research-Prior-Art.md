@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork #4, upstream #1852
 
 Research notes. Searched 2026-10-02. Nothing here is a decision or a recommendation.

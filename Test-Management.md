@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork [#2](https://github.com/cprima-forks/KeePassDX/issues/2), fork [#9](https://github.com/cprima-forks/KeePassDX/issues/9), fork [#10](https://github.com/cprima-forks/KeePassDX/issues/10)
 
 How the fork tests the `tel:` link feature: which levels exist, what each can and cannot show, when an iteration may be called done, and how results are recorded. It describes what has been done and measured so far, and says where something is only planned.

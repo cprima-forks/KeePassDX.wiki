@@ -1,6 +1,6 @@
-> **Status:** stub
-> **Audience:** both
-> **Last verified:** never
+> **Status:** stub  
+> **Audience:** both  
+> **Last verified:** never  
 > **Issues:** fork #2
 
 This page is a placeholder. Nothing here has been written or verified yet. This fork has no releases.

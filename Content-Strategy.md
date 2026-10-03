@@ -1,6 +1,6 @@
-> **Status:** draft, awaiting owner approval
-> **Audience:** both
-> **Last verified:** 2026-10-02
+> **Status:** draft, awaiting owner approval  
+> **Audience:** both  
+> **Last verified:** 2026-10-02  
 > **Issues:** none yet
 
 # Content strategy policy

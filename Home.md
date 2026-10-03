@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** both
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** both  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork #2
 
 **This is an unofficial personal fork of [KeePassDX](https://github.com/Kunzisoft/KeePassDX), the Android password manager.** It exists to develop small improvements and propose them upstream. It has no releases and no published builds.

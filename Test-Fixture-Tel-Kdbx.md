@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork #3, fork #6
 
 **Read at:** the file below (SHA-256 `28886359868dcf9f51491b02f3adda706f9c5605e1daf65865f1905b84a2f3be`), read with pykeepass 4.2.0 on 2026-10-02.

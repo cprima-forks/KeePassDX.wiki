@@ -1,6 +1,6 @@
-> **Status:** stub
-> **Audience:** upstream
-> **Last verified:** never
+> **Status:** stub  
+> **Audience:** upstream  
+> **Last verified:** never  
 > **Issues:** fork #5, fork #6
 
 This page is a placeholder. Nothing here has been written or verified yet.

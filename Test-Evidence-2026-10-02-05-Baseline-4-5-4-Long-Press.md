@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** upstream
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** upstream  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork [#8](https://github.com/cprima-forks/KeePassDX/issues/8), upstream [#1852](https://github.com/Kunzisoft/KeePassDX/issues/1852)
 
 **Read at:** the screenshots listed below and the state of the phone, all on 2026-10-02.

@@ -1,6 +1,6 @@
-> **Status:** stub
-> **Audience:** both
-> **Last verified:** never
+> **Status:** stub  
+> **Audience:** both  
+> **Last verified:** never  
 > **Issues:** fork #2
 
 This page is a placeholder. The content has not been moved into the wiki yet.

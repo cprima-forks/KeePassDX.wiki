@@ -1,6 +1,6 @@
-> **Status:** draft
-> **Audience:** both
-> **Last verified:** 2026-10-02
+> **Status:** draft  
+> **Audience:** both  
+> **Last verified:** 2026-10-02  
 > **Issues:** fork #2
 
 **Read at:** fork commit `52561b5e6` (`fork-tools/`, `justfile`), one real run on Windows 11 on 2026-10-02.
