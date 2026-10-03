@@ -25,6 +25,7 @@
 - [Fixtures](Test-Fixtures)
 - [Fixture: tel kdbx](Test-Fixture-Tel-Kdbx)
 - [Device automation](Test-Device-Automation)
+- [LinkLab](LinkLab)
 - [Test cases](Test-Cases)
 - [Cases: tel link](Test-Cases-Tel-Link)
 - [Evidence](Test-Evidence)

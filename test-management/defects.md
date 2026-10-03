@@ -31,6 +31,7 @@ First seen in [run 2026-10-03-02](runs/2026-10-03-02), the first run of the case
 | D-014 | product | R-058 | withdrawn | a number written with Arabic-Indic digits is not linked | C-NG-029 |
 | D-015 | product | R-059 | withdrawn | a no-break space between digit groups ends the link | C-CC-006 |
 | D-016 | product | R-060 | withdrawn | a tab between digit groups ends the link | C-CC-007 |
+| D-017 | product | R-043 | open | on Android 9 (API 28) a `tel:` value followed by U+202E is linked (`+4930123`); on Android 13 (API 33) and in the JVM tests (sdk 34) it is not. The cause is not known: `SpikeLinkify.kt` has no rule for the character, so the result depends on the platform | C-CC-001 (E-005, LinkLab observation of 2026-10-03; the code-level run on API 28 does not exist yet) |
 
 ## Withdrawn
 
