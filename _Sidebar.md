@@ -22,6 +22,7 @@
 - [Test management](Test-Management)
 - [Environments](Test-Environments)
 - [Traceability](Test-Traceability)
+- [Traceability by environment](test-management/traceability-matrix)
 - [Fixtures](Test-Fixtures)
 - [Fixture: tel kdbx](Test-Fixture-Tel-Kdbx)
 - [Device automation](Test-Device-Automation)

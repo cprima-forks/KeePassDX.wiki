@@ -9,6 +9,8 @@
 
 **Generated:** 2026-10-03, from [run 2026-10-03-04](runs/2026-10-03-04) (per-case results: [2026-10-03-04.results.csv](runs/2026-10-03-04.results.csv)), with `cprima-fork/test-fixtures/tel/make_traceability.py` in the repository.
 
+For the same data as a table of requirements against environments, see [traceability-matrix](traceability-matrix).
+
 ## Columns
 
 | Column | Meaning |
