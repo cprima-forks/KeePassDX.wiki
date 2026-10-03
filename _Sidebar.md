@@ -14,6 +14,7 @@
 - [ITU-T E.123](Research-E123)
 - [Android linkify](Research-Android-Linkify)
 - [Prior art](Research-Prior-Art)
+- [Upstream fit](Research-Upstream-Fit)
 - [Code notes: URL field](Code-Notes-URL-Field)
 
 **Testing**
