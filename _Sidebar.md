@@ -1,5 +1,6 @@
 - **[Home](Home)**
 - [Fork status](Fork-Status)
+- [Vision](Vision)
 
 **For upstream**
 
@@ -19,16 +20,17 @@
 
 **Testing**
 
-- [Test management](Test-Management)
-- [Environments](Test-Environments)
-- [Traceability](Test-Traceability)
+- [Test strategy](Test-Strategy)
+- [Expected behaviour](Expected-Behaviour-Tel-Links)
+- [Environments](test-management/environments)
+- [Traceability](test-management/traceability)
 - [Traceability by environment](test-management/traceability-matrix)
-- [Fixtures](Test-Fixtures)
+- [Defects](test-management/defects)
+- [Latest run](test-management/runs/2026-10-03-04)
+- [Device vocabulary](test-management/device-vocabulary)
 - [Fixture: tel kdbx](Test-Fixture-Tel-Kdbx)
 - [Device automation](Test-Device-Automation)
 - [LinkLab](LinkLab)
-- [Test cases](Test-Cases)
-- [Cases: tel link](Test-Cases-Tel-Link)
 - [Evidence](Test-Evidence)
 
 **For users**
@@ -40,6 +42,7 @@
 
 **Project**
 
+- [Glossary](Glossary)
 - [Build environment](Build-Environment)
 - [Content strategy](Content-Strategy)
 - [Fork workflow](Fork-Workflow)

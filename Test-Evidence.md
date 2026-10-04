@@ -28,4 +28,4 @@ Run IDs are `<date>-<number>`. Run pages are not in the sidebar; they are listed
 - A published screenshot belongs to a run, has its metadata removed, and is listed with its capture time and pixel hash.
 - The page says what was not covered.
 
-Related: [Test-Fixture-Tel-Kdbx](Test-Fixture-Tel-Kdbx), [Test-Fixtures](Test-Fixtures), [Test-Cases](Test-Cases).
+Related: [Test-Fixture-Tel-Kdbx](Test-Fixture-Tel-Kdbx), [Test-Fixtures](Test-Fixture-Tel-Kdbx), [Test-Cases](Test-Strategy).

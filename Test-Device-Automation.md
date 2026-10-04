@@ -3,7 +3,7 @@
 > **Last verified:** 2026-10-03  
 > **Issues:** fork [#10](https://github.com/cprima-forks/KeePassDX/issues/10), fork [#12](https://github.com/cprima-forks/KeePassDX/issues/12), fork [#13](https://github.com/cprima-forks/KeePassDX/issues/13)
 
-How the fork tests the `tel:` link feature on a real phone without a person tapping: what runs where, what a run does, what it writes, and what it will not do. It describes what exists in `cprima-fork/test-fixtures/tel/` and `cprima-fork/tools/phonectl/` on the branch `feature/1852-tel-scheme`. For the levels around it see [Test management](Test-Management).
+How the fork tests the `tel:` link feature on a real phone without a person tapping: what runs where, what a run does, what it writes, and what it will not do. It describes what exists in `cprima-fork/test-fixtures/tel/` and `cprima-fork/tools/phonectl/` on the branch `feature/1852-tel-scheme`. For the levels around it see [Test management](Test-Strategy).
 
 ## What it is for
 
