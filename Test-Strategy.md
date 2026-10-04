@@ -41,6 +41,29 @@ Every requirement is, at any time, in one of four states. The state is visible i
 
 Not every requirement can be implemented, and not every one that is in scope can pass in every environment. That is a result of the tests, not a reason to drop a requirement or a case.
 
+## Authoritative files
+
+Where the truth lives. If a page, a table or a generated file disagrees with an authoritative file, the authoritative file is right and the other one is wrong. Paths of the source repository are relative to the repository root of the fork ([cprima-forks/KeePassDX](https://github.com/cprima-forks/KeePassDX), branch `feature/1852-tel-scheme`).
+
+| What | Authoritative file | Where |
+|---|---|---|
+| **Requirements** | `requirements.csv`: one row per requirement with its ID, basis, scope and status | wiki: [test-management/requirements.csv](test-management/requirements.csv) |
+| **Test values** | `tel-values.json`: one exact input per value ID | repository: [cprima-fork/app/sharedTest/resources/tel-values.json](https://github.com/cprima-forks/KeePassDX/blob/feature/1852-tel-scheme/cprima-fork/app/sharedTest/resources/tel-values.json) |
+| **Test cases and expected results** | `tel-cases/*.json`: eight files by topic, one case per line | repository: [cprima-fork/app/sharedTest/resources/tel-cases/](https://github.com/cprima-forks/KeePassDX/tree/feature/1852-tel-scheme/cprima-fork/app/sharedTest/resources/tel-cases) |
+| **Environments** | `environments.md` | wiki: [test-management/environments](test-management/environments) |
+| **Defects** | `defects.md`: the register | wiki: [test-management/defects](test-management/defects) |
+| **Words of a device case** (steps and expected keys) | `device-vocabulary.md` | wiki: [test-management/device-vocabulary](test-management/device-vocabulary) |
+
+**Not authoritative, and why:**
+
+| File | Status |
+|---|---|
+| [Expected behaviour](Expected-Behaviour-Tel-Links) | the prose page the requirements were first written from. The rows of `requirements.csv` name it as their source. **Nothing checks that the two agree**; where they differ, `requirements.csv` is the reference and the difference is a finding. |
+| `tel-link-cases.json` (repository, same folder as the values) | the older case file, grouped by outcome. **Still read** by the fixture scripts (`fixture-spec.json` refers to it with `valueFrom`), so the device-level data still depends on it. It is not read by any code test or by LinkLab. |
+| `fixture-spec.json` | written by hand; names the fixture entries and refers to the old case file. `fixture-spec.generated.json` is generated from the new cases. |
+| [traceability.csv](test-management/traceability.csv), [traceability-matrix](test-management/traceability-matrix), the `*.results.csv` files of the runs | **generated** by `make_traceability.py` from the results of a run. They are never edited by hand and are never a source. |
+| run pages, [Research-Android-Linkify](Research-Android-Linkify), [Research-Upstream-Fit](Research-Upstream-Fit) | records and findings, not sources of requirements or cases |
+
 ## Principles
 
 1. **Explicit basis.** Every requirement names its basis, a standard clause or an owner decision. Behaviour seen on a device informs the results, not the requirements.
@@ -148,6 +171,37 @@ The app supports API levels 19 to 36 (`minSdk` 19, `targetSdk` 36 in `app/build.
 - **The traceability is generated** from those results (`make_traceability.py`) as a list ([traceability.csv](test-management/traceability.csv)) and as a matrix of requirements against environments ([traceability-matrix](test-management/traceability-matrix)). It is not edited by hand.
 - **Run pages** are in [test-management/runs](test-management/runs/2026-10-03-04) and state the build, the environment, the data and what was not covered.
 
+## Sequence of an iteration
+
+1. Outline in the implementation issue, then approval by the owner.
+2. Code and tests. After the first green run, a **negative control**: put the old behaviour back temporarily and check that the named cases fail.
+3. Show the diff before anything is built for the phone.
+4. Build the app and the test APK; install both.
+5. Run the normal task and the known-difference task on every `code` environment; run LinkLab; then the device run with the fixture.
+6. Generate the traceability and write the run page; comment on the issue; tick only the boxes that the evidence proves.
+7. Commit and push only when the owner asks.
+
+## Commands
+
+Run from the repository root of the fork. Everything that builds goes through `just`, which pins the JDK, the SDK and the temporary folder from `cprima-fork/tools/.env`.
+
+| What | Command |
+|---|---|
+| build and install the debug app with LinkLab | `just cprima install` |
+| normal task on the desktop JVM (API 34 and API 28) | `just gradle :app:testLibreDebugUnitTest` |
+| known-difference task | `just gradle :app:testLibreDebugUnitTest -PknownDefects` |
+| instrumented cases on the phone, normal | `adb shell am instrument -w -r -e notClass com.kunzisoft.keepass.view.RequirementCasesKnownDefectsInstrumentedTest com.kunzisoft.keepass.tests/androidx.test.runner.AndroidJUnitRunner` |
+| instrumented cases on the phone, known differences | the same with `-e class …RequirementCasesKnownDefectsInstrumentedTest` |
+| instrumented tests on one named device | `just cprima connected-on <serial>` (add `-PknownDefects` for the known differences) |
+| show one case in LinkLab | `just cprima lab-case C-NG-001` |
+| LinkLab batch of all code cases, saved to a folder | `just cprima lab-batch` (the device of the build environment) or `just cprima lab-batch-on <serial> <folder> <environment ID>` |
+| screenshots of the lab cases, each with its sidecar files | `uv run python cprima-fork/test-fixtures/tel/lab_run.py --all` |
+| traceability, list and matrix, from the results of a run | `uv run python cprima-fork/test-fixtures/tel/make_traceability.py --run <ID> --jvm-normal … --jvm-defects … --phone-normal … --phone-defects …` |
+| fixture generator | `just fixture dry`, `just fixture populate`, `just fixture check` |
+| strip a screenshot's metadata | `just fork strip-png <in> <out>` |
+
+How the build environment is set up: [Build-Environment](Build-Environment).
+
 ## Entry and exit criteria of an iteration
 
 Entry:
@@ -170,6 +224,7 @@ A failing case of an out-of-scope requirement may be run and kept as boundary ev
 ## Test data
 
 - **Values and cases.** The executable test data is in the source repository, because the tests read it at build time: `tel-values.json` (one exact input per value ID, with the code points of invisible characters) and `tel-cases/<topic>.json` (one file per topic of the requirements, never per outcome or scope). A case names its requirements, its level and a value ID. No `tel:` number is written in test code. This wiki shows them in generated pages and does not keep a second copy.
+- **`legacy` in a case** names the scenario of the older case file that the case comes from. It is **scenario provenance, not the exact old input**: on 2026-10-03 the inputs of many cases were changed to complete numbers, and then to numbers from ranges that regulators reserve for fiction (Germany: Berlin `030 23125 000` to `999`, mobile `0171 39200 00` to `99`; North America: `555-0100` to `555-0199`), so that a test never dials a real subscriber. The expected results moved with the inputs. The old case file `tel-link-cases.json` keeps the original inputs until the device-run fixture is rebuilt.
 - **Data sets.** A data set has a stable ID and an integer version. Each version is immutable and records its SHA-256; a changed data set gets a new version. A data set holds the values and their packaged forms, not the expected results: changing an expected result in a case does not change the data set version. A run records the data set (ID, version, SHA-256) and the git commit of the case files.
 - **Changing a case without rebuilding.** LinkLab reads the case files from an override folder (`--es cases-dir`) and records the data hash it used, so a changed case is visible in the evidence.
 - **Fixture.** The data set for the device run: a KeePass database made by a generator from a specification. Its SHA-256 is read on the device before and after a run. Entries refer to a value ID; the alignment is checked by a script.
@@ -189,7 +244,7 @@ A defect is recorded in the [register](test-management/defects), where it is fou
 
 Only `product` defects count against the exit criteria of the product. A `platform` defect is accounted for, never counted as a pass, and states the Android versions it applies to. A known product defect is not fixed in the iteration that found it unless the owner decides so. An `error` result is looked at first as testware or environment, not as a product defect.
 
-**When the cause is not known**, the defect is still logged, with the type `product` if our code produces the result, and the cause is written as unknown. [D-017](test-management/defects) (a value followed by U+202E is linked on API 28 and not on API 33 or 34) is of this kind: our code has no rule for the character, so the result depends on the platform, and the type may change once the cause is found.
+**When the cause is not known**, the defect is still logged, with the type `product` if our code produces the result, and the cause is written as unknown. [D-017](test-management/defects) (a value followed by U+202E is linked on API 28 and not on API 29 or later) was of this kind first. Its cause was found the same day: our code has no rule for the character, and Android's linkify refuses the character from API 29 on. It stays a `product` defect, because the app, not the platform, produces the result.
 
 **Differences of the platform that do not make a requirement fail** (for example what the platform's own phone detector finds) are findings. They go to [Research-Android-Linkify](Research-Android-Linkify) and are not defects.
 
@@ -201,13 +256,13 @@ Every run belongs to an issue and has one page: build (version, commit, APK chec
 
 Counted on 2026-10-03.
 
-- **Requirements:** 62 (see [requirements.csv](test-management/requirements.csv)); 11 in-scope requirements have a failing case (D-001 to D-010, D-017), 6 out-of-scope requirements fail on purpose, 35 pass everywhere they are covered, and 10 have no covered case.
-- **Cases:** 141: 115 at the `code` level (89 normal and 26 known to differ, plus `C-CC-001` which differs on API 28), 24 `device`, 2 `manual`. The `device` and `manual` cases are not executed as cases yet.
-- **Values:** 115 in `tel-values.json`.
+- **Requirements:** 65 (see [requirements.csv](test-management/requirements.csv)); 13 in-scope requirements have a failing case (D-001 to D-010, D-017 to D-019), 6 out-of-scope requirements fail on purpose, 36 pass everywhere they are covered, and 10 have no covered case.
+- **Cases:** 145: 119 at the `code` level (90 normal and 29 known to differ, plus `C-CC-001` which differs on API 28), 24 `device`, 2 `manual`. The `device` and `manual` cases are not executed as cases yet.
+- **Values:** 120 in `tel-values.json`. Four cases (`C-NG-030`, `C-PA-013`, `C-PC-035`, `C-BD-014`) and three proposed requirements (R-063 to R-065) were added on 2026-10-04 from [stored-value-destination.csv](test-management/stored-value-destination.csv); they have run on the desktop JVM only, and the counts of requirements below are those of run 04 plus their results.
 - **Code level, [run 2026-10-03-04](test-management/runs/2026-10-03-04):** the normal task is green on API 34 (89), API 28 (88) and API 33 on a phone (89). The known-difference task fails as expected (26, 27 and 26).
 - **Platform:** LinkLab observed the 115 code cases on API 33 (phone) and API 28 (emulator). The mask-based linkify is identical on both; the platform phone detector and the text classifier differ ([findings in the issue](https://github.com/cprima-forks/KeePassDX/issues/15#issuecomment-5970379768)).
 - **Device level:** the last device run with the fixture, before the case format, was 27 pass, 16 fail, 7 error ([run 2026-10-03-01](Test-Evidence-2026-10-03-01-Full-Run-Flags)), in one environment. It has not been mapped to case IDs, and the sink for the verdict is not built.
-- **Defects:** D-001 to D-010 and D-017 are open; D-011 to D-016 are withdrawn (out of scope).
+- **Defects:** D-001 to D-010 and D-017 to D-019 are open; D-011 to D-016 are withdrawn (out of scope).
 - **Not covered:** the `device` and `manual` cases, API 24 and the older `LinkifyCompat` branch, other dialers and device makers, `sms:`, `callto:`, the "Invalid URL" message.
 
 ## Related

@@ -31,7 +31,9 @@ D-017 was first seen with LinkLab on an emulator and is confirmed by [run 2026-1
 | D-014 | product | R-058 | withdrawn | a number written with Arabic-Indic digits is not linked | C-NG-029 |
 | D-015 | product | R-059 | withdrawn | a no-break space between digit groups ends the link | C-CC-006 |
 | D-016 | product | R-060 | withdrawn | a tab between digit groups ends the link | C-CC-007 |
-| D-017 | product | R-043 | open | on Android 9 (API 28) a `tel:` value followed by U+202E is linked (`+4930123`); on Android 13 (API 33) and in the JVM tests (sdk 34) it is not. The cause is not known: `SpikeLinkify.kt` has no rule for the character, so the result depends on the platform | C-CC-001 in E-007 ([run 2026-10-03-04](runs/2026-10-03-04)); also seen with LinkLab on E-005 |
+| D-017 | product | R-043 | open | on Android 9 (API 28) a `tel:` value followed by U+202E is linked (`+4930123`); on Android 13 (API 33) and in the JVM tests (sdk 34) it is not. Cause found on 2026-10-03: `SpikeLinkify.kt` has no rule for the character. Android's own function that finds links refuses to link text containing U+202E from Android 10 (API 29) on, and links it on Android 9 and older; the other invisible characters tried (U+200E, U+200B, U+202A) are linked on every version | C-CC-001 in E-007 ([run 2026-10-03-04](runs/2026-10-03-04)); also seen with LinkLab on E-005 |
+| D-018 | product | R-063 | open | a global number with a `phone-context` that is not valid is linked up to the context, so the dialer receives `+(0)3023125567`, a number with no country code | C-PA-013 (E-003, E-007; not yet run on the phone) |
+| D-019 | product | R-065 | open | a number followed by a comma and digits is linked as the number alone, so the digits after the comma, possibly an extension, are lost | C-BD-014 (E-003, E-007; not yet run on the phone) |
 
 ## Withdrawn
 
