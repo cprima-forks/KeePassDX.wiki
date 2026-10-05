@@ -25,7 +25,7 @@ Basis: **CommonMark** is the CommonMark specification. **GFM** is the GitHub Fla
 | MD-002 | A setting switches the rendering on. It is off by default. With the setting off, the Notes field looks exactly as it does today. | Issue | in |
 | MD-003 | *Withdrawn.* Replaced by MD-005. The first draft asked that a single line break stay a line break, which departs from the standard. | Owner | withdrawn |
 | MD-004 | Rendering uses no network, asks for no new permission and downloads nothing. | Issue | in |
-| MD-005 | The rendering follows the CommonMark rules with no deviation. A single line break in the text becomes a space. A line break needs two spaces at the end of the line, or a backslash (MD-015). A stored note with plain single line breaks therefore looks merged in the saved entry. The raw text is visible in the edit screen. | Owner | in |
+| MD-005 | The rendering follows the CommonMark rules, with three deliberate changes: the address after a link text and `tel` as a tappable scheme (MD-030), and one empty line between blocks. A single line break in the text becomes a space. A line break needs two spaces at the end of the line, or a backslash (MD-015). A stored note with plain single line breaks therefore looks merged in the saved entry. Standard Markdown also changes some typed characters (emphasis markers, backslash escapes, entities such as `&amp;`, a link title); the cases `M-CC-*` show which. The raw text is visible in the edit screen. | Owner | in |
 
 ### 2.2 What is shown as formatting
 
@@ -60,15 +60,15 @@ Nothing is dropped. The characters of an excluded item are shown as they are sto
 | MD-030 | A link always shows its text and its address, in the form `text (address)`. The address is not shown a second time when the text already is the address (an autolink such as `<https://a.example>`, or `a@b.example` for `mailto:a@b.example`). Only an address that starts with `http`, `https`, `mailto` or `tel` can be tapped, and the tap covers the text. Any other address (`javascript:`, a relative address) is shown after the text and cannot be tapped. | Owner | in |
 | MD-031 | The reader can see where a link really goes when its shown text differs from its address. Settled by MD-030: the address is always shown. See MX-012 for the remaining display options. | Owner | in |
 | MD-032 | A very large note, or one with very deep nesting, is shown as plain text and does not freeze the screen. The limits are **to be set by a measurement**; see MX-010. | Owner | in |
-| MD-033 | A hidden (protected) Notes field is not rendered while it is hidden. **To check** against the code; see MX-013. | Owner | open |
+| MD-033 | A hidden (protected) Notes field is not rendered while it is hidden, and is rendered when it is revealed. Settled in the code and checked by `TextFieldViewMarkdownChecks` (JVM); MX-013 would observe it on a phone. | Owner | in |
 | MD-050 | Long lines wrap and no text is cut off. Nothing in scope needs sideways scrolling. | Owner | in |
-| MD-051 | In the edit screen, copying gives the raw text. In the saved entry, selecting text and copying gives the rendered text. What the copy button of the entry view copies is **to check** against the code; see MX-007. | Owner | open |
+| MD-051 | In the edit screen, copying gives the raw text. In the saved entry, the copy button copies the stored Markdown source, because it copies what `value` returns (checked by `TextFieldViewMarkdownChecks`). What selecting text in the rendered note and copying gives (the rendered text, as I expect) is not tested; see MX-007. | Owner | in |
 
 ### 2.5 Platform
 
 | ID | What is required | Basis | Scope |
 |---|---|---|:---:|
-| MD-052 | It runs on Android 4.4 (API 19) and newer, the `minSdk` of the app. Open risk: the library calls `List.of`, `Set.of` and `Map.of`, which exist from Android 11. See MX-011. | Owner | in |
+| MD-052 | The rendering is shown from Android 7.0 (API 24). Below it the Notes field shows its text as it is, and the library is never loaded. Measured: it works on API 24, 28 and 33 and fails on API 19, the `minSdk` of the app, because the library needs `java.util.function`. See [Research-Markdown-minSdk](Research-Markdown-minSdk) and MX-011. | Owner | in |
 | MD-053 | The only new dependency is commonmark-java. Its licence is BSD-2-Clause, which is compatible with GPL-3.0. | Owner | in |
 
 ### 2.6 Out of scope for the whole spike
@@ -100,10 +100,9 @@ The tables add-on is `commonmark-ext-gfm-tables`, a separate artifact, version 0
 
 ## 4. Still open
 
-- **MD-031**, how the reader sees where a link goes.
-- **MD-032**, the size and nesting limits.
-- **MD-033**, whether a hidden Notes field is rendered.
-- **MD-051**, what the copy button of the entry view copies.
+- **MD-032**, the size and nesting limits. The numbers in the code are placeholders until MX-010 measures them.
+- **MD-052**, Android 5.0 to 6.0 (API 21 to 23) and API 26, 27, 29 to 32: not run. They are below the gate or between measured versions.
+- **MD-051**, what a selection copy gives in the rendered note: not tested.
 
 ## Related
 
