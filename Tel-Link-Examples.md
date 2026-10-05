@@ -12,20 +12,20 @@ What KeePassDX does with a telephone number in the URL field, for the ways peopl
 
 | What it shows | Stored text | Linked | Tap: the dialer holds | Dialled (emulator) | Long-press: selected | *Call* offered |
 |---|---|---|---|---|---|---|
-| Germany, international form, written without separators | `tel:+493023125567` | `+493023125567` | `+493023125567` | `+493023125567` | `+493023125567` | yes |
-| Germany, international form, written with hyphens | `tel:+49-30-231-25567` | `+49-30-231-25567` | `+49-30-231-25567` | `+493023125567` | `tel:+49-30-231-25567` | yes |
-| Germany, international form, written with dots | `tel:+49.30.231.25567` | `+49.30.231.25567` | `+49.30.231.25567` | `+493023125567` | `tel:+49.30.231.25567` | yes |
-| Germany, the area code in brackets, no spaces | `tel:+49(30)231-25567` | `+49(30)231-25567` | `+49(30)231-25567` | `+493023125567` | `tel:+49(30)231-25567` | yes |
-| Germany, international form with spaces between the groups | `tel:+49 30 23125567` | `+49` | `+49` | `+49` | `+49 30 23125567` | yes |
-| Germany, international form with the national prefix (0) in brackets and spaces | `tel:+49 (0) 30 23125567` | `+49` | `+49` | `+49` | `tel:+49` | no |
-| Germany, international form with the national prefix (0) in brackets, no spaces | `tel:+49(0)3023125567` | `+49(0)3023125567` | `+49(0)3023125567` | `+4903023125567` | `tel:+49(0)3023125567` | yes |
-| Germany, national form with a slash after the area code | `tel:030/1234567` | no link | - | - | - |  |
-| Germany, national form, only digits | `tel:03023125567` | no link | - | - | - |  |
-| Germany, written with the international call prefix 00 | `tel:00493023125567` | no link | - | - | - |  |
-| Germany, national form with the area code in brackets and a space | `tel:(030) 23125567` | no link | - | - | - |  |
-| Germany, international form with the trunk zero kept after the country code | `tel:+49030231255567` | `+49030231255567` | `+49030231255567` | `+49030231255567` | `tel:+49030231255567` | yes |
-| USA, international form with hyphens | `tel:+1-201-555-0123` | `+1-201-555-0123` | `+1-201-555-0123` | `+12015550123` | `tel:+1-201-555-0123` | yes |
-| USA, international form with the area code in brackets and spaces | `tel:+1 (201) 555-0100` | `+1` | nothing happens | no call | `+1 (201) 555-0100` | yes |
+| International form, written without separators | `tel:+493023125567` | `+493023125567` | `+493023125567` | `+493023125567` | `+493023125567` | yes |
+| International form, written with hyphens | `tel:+49-30-231-25567` | `+49-30-231-25567` | `+49-30-231-25567` | `+493023125567` | `tel:+49-30-231-25567` | yes |
+| International form, written with dots | `tel:+49.30.231.25567` | `+49.30.231.25567` | `+49.30.231.25567` | `+493023125567` | `tel:+49.30.231.25567` | yes |
+| The area code in brackets, no spaces | `tel:+49(30)231-25567` | `+49(30)231-25567` | `+49(30)231-25567` | `+493023125567` | `tel:+49(30)231-25567` | yes |
+| International form with spaces between the groups | `tel:+49 30 23125567` | `+49` | `+49` | `+49` | `+49 30 23125567` | yes |
+| International form with the national prefix (0) in brackets and spaces | `tel:+49 (0) 30 23125567` | `+49` | `+49` | `+49` | `tel:+49` | no |
+| International form with the national prefix (0) in brackets, no spaces | `tel:+49(0)3023125567` | `+49(0)3023125567` | `+49(0)3023125567` | `+4903023125567` | `tel:+49(0)3023125567` | yes |
+| National form with a slash after the area code | `tel:030/1234567` | no link | - | - | - |  |
+| National form, only digits | `tel:03023125567` | no link | - | - | - |  |
+| Written with the international call prefix 00 | `tel:00493023125567` | no link | - | - | - |  |
+| National form with the area code in brackets and a space | `tel:(030) 23125567` | no link | - | - | - |  |
+| International form with the trunk zero kept after the country code | `tel:+49030231255567` | `+49030231255567` | `+49030231255567` | `+49030231255567` | `tel:+49030231255567` | yes |
+| International form with hyphens, the number in groups of three, three and four digits | `tel:+1-201-555-0123` | `+1-201-555-0123` | `+1-201-555-0123` | `+12015550123` | `tel:+1-201-555-0123` | yes |
+| International form with the area code in brackets and spaces | `tel:+1 (201) 555-0100` | `+1` | nothing happens | no call | `+1 (201) 555-0100` | yes |
 | An extension carried as a parameter of the link | `tel:+4930123;ext=12` | `+4930123` | `+4930123` | `+4930123` | `tel:+4930123;ext=12` | no |
 | An ISDN subaddress carried as a parameter of the link | `tel:+4930123;isub=12345` | `+4930123` | `+4930123` | `+4930123` | `+4930123` | yes |
 | A comma after the number: a pause, then the extension digits | `tel:+493023125567,12` | `+493023125567` | not tested | `+493023125567` | not tested |  |
@@ -36,8 +36,8 @@ What KeePassDX does with a telephone number in the URL field, for the ways peopl
 | A local number with the context of its country | `tel:03023125567;phone-context=+49` | no link | - | - | - |  |
 | An internal number with the domain of the company as its context | `tel:7042;phone-context=example.com` | no link | - | - | - |  |
 | An emergency number with the context of its country | `tel:112;phone-context=+49` | no link | - | - | - |  |
-| The European emergency number, written alone | `tel:112` | no link | - | - | - |  |
-| The emergency number of the USA, written alone | `tel:911` | no link | - | - | - |  |
+| The three-digit emergency number 112, written alone | `tel:112` | no link | - | - | - |  |
+| The three-digit emergency number 911, written alone | `tel:911` | no link | - | - | - |  |
 | A four digit service number, written alone | `tel:4711` | no link | - | - | - |  |
 | A number inside text, followed by opening hours in brackets | `Hotline: tel:+493023125567 (Mo–Fr 8–18 Uhr)` | `+493023125567` | `+493023125567` | `+493023125567` | `+493023125567` | yes |
 | Two numbers in one field, each with its label | `Büro tel:+493023125567, Mobil tel:+491713920012` | `+493023125567`, `+491713920012` | `+493023125567` | `+493023125567`, `+491713920012` | `+493023125567` | yes |

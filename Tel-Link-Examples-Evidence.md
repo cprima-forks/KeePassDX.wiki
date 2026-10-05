@@ -5,7 +5,7 @@
 
 The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry view, the dialer after a tap on the link, and a long-press on the link (the toolbar above it). A grey picture with "-" means that there is no link to press. "not tested" means that the run did not press it: the step was not run, or the run could not find the link on the screen.
 
-## Germany, international form, written without separators
+## International form, written without separators
 
 - Stored: `tel:+493023125567`
 - Linked: `+493023125567`
@@ -15,9 +15,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form, written without separators](tel-link-examples/hotel-lindenhof-front-desk-view.png) | ![tap: Germany, international form, written without separators](tel-link-examples/hotel-lindenhof-front-desk-tap.png) | ![long-press: Germany, international form, written without separators](tel-link-examples/hotel-lindenhof-front-desk-longpress.png) |
+| ![view: International form, written without separators](tel-link-examples/v-0001-view.png) | ![tap: International form, written without separators](tel-link-examples/v-0001-tap.png) | ![long-press: International form, written without separators](tel-link-examples/v-0001-longpress.png) |
 
-## Germany, international form, written with hyphens
+## International form, written with hyphens
 
 - Stored: `tel:+49-30-231-25567`
 - Linked: `+49-30-231-25567`
@@ -27,9 +27,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form, written with hyphens](tel-link-examples/praxis-dr-beispiel-view.png) | ![tap: Germany, international form, written with hyphens](tel-link-examples/praxis-dr-beispiel-tap.png) | ![long-press: Germany, international form, written with hyphens](tel-link-examples/praxis-dr-beispiel-longpress.png) |
+| ![view: International form, written with hyphens](tel-link-examples/v-0008-view.png) | ![tap: International form, written with hyphens](tel-link-examples/v-0008-tap.png) | ![long-press: International form, written with hyphens](tel-link-examples/v-0008-longpress.png) |
 
-## Germany, international form, written with dots
+## International form, written with dots
 
 - Stored: `tel:+49.30.231.25567`
 - Linked: `+49.30.231.25567`
@@ -39,9 +39,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form, written with dots](tel-link-examples/buchhandlung-sonnenschein-view.png) | ![tap: Germany, international form, written with dots](tel-link-examples/buchhandlung-sonnenschein-tap.png) | ![long-press: Germany, international form, written with dots](tel-link-examples/buchhandlung-sonnenschein-longpress.png) |
+| ![view: International form, written with dots](tel-link-examples/v-0009-view.png) | ![tap: International form, written with dots](tel-link-examples/v-0009-tap.png) | ![long-press: International form, written with dots](tel-link-examples/v-0009-longpress.png) |
 
-## Germany, the area code in brackets, no spaces
+## The area code in brackets, no spaces
 
 - Stored: `tel:+49(30)231-25567`
 - Linked: `+49(30)231-25567`
@@ -51,9 +51,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, the area code in brackets, no spaces](tel-link-examples/taxi-musterstadt-view.png) | ![tap: Germany, the area code in brackets, no spaces](tel-link-examples/taxi-musterstadt-tap.png) | ![long-press: Germany, the area code in brackets, no spaces](tel-link-examples/taxi-musterstadt-longpress.png) |
+| ![view: The area code in brackets, no spaces](tel-link-examples/v-0010-view.png) | ![tap: The area code in brackets, no spaces](tel-link-examples/v-0010-tap.png) | ![long-press: The area code in brackets, no spaces](tel-link-examples/v-0010-longpress.png) |
 
-## Germany, international form with spaces between the groups
+## International form with spaces between the groups
 
 - Stored: `tel:+49 30 23125567`
 - Linked: `+49`
@@ -63,9 +63,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form with spaces between the groups](tel-link-examples/stadtwerke-hotline-view.png) | ![tap: Germany, international form with spaces between the groups](tel-link-examples/stadtwerke-hotline-tap.png) | ![long-press: Germany, international form with spaces between the groups](tel-link-examples/stadtwerke-hotline-longpress.png) |
+| ![view: International form with spaces between the groups](tel-link-examples/v-0020-view.png) | ![tap: International form with spaces between the groups](tel-link-examples/v-0020-tap.png) | ![long-press: International form with spaces between the groups](tel-link-examples/v-0020-longpress.png) |
 
-## Germany, international form with the national prefix (0) in brackets and spaces
+## International form with the national prefix (0) in brackets and spaces
 
 - Stored: `tel:+49 (0) 30 23125567`
 - Linked: `+49`
@@ -75,9 +75,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form with the national prefix (0) in brackets and spaces](tel-link-examples/reisebuero-nordlicht-view.png) | ![tap: Germany, international form with the national prefix (0) in brackets and spaces](tel-link-examples/reisebuero-nordlicht-tap.png) | ![long-press: Germany, international form with the national prefix (0) in brackets and spaces](tel-link-examples/reisebuero-nordlicht-longpress.png) |
+| ![view: International form with the national prefix (0) in brackets and spaces](tel-link-examples/v-0021-view.png) | ![tap: International form with the national prefix (0) in brackets and spaces](tel-link-examples/v-0021-tap.png) | ![long-press: International form with the national prefix (0) in brackets and spaces](tel-link-examples/v-0021-longpress.png) |
 
-## Germany, international form with the national prefix (0) in brackets, no spaces
+## International form with the national prefix (0) in brackets, no spaces
 
 - Stored: `tel:+49(0)3023125567`
 - Linked: `+49(0)3023125567`
@@ -87,9 +87,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form with the national prefix (0) in brackets, no spaces](tel-link-examples/autohaus-weber-view.png) | ![tap: Germany, international form with the national prefix (0) in brackets, no spaces](tel-link-examples/autohaus-weber-tap.png) | ![long-press: Germany, international form with the national prefix (0) in brackets, no spaces](tel-link-examples/autohaus-weber-longpress.png) |
+| ![view: International form with the national prefix (0) in brackets, no spaces](tel-link-examples/v-0120-view.png) | ![tap: International form with the national prefix (0) in brackets, no spaces](tel-link-examples/v-0120-tap.png) | ![long-press: International form with the national prefix (0) in brackets, no spaces](tel-link-examples/v-0120-longpress.png) |
 
-## Germany, national form with a slash after the area code
+## National form with a slash after the area code
 
 - Stored: `tel:030/1234567`
 - Linked: no link
@@ -99,9 +99,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, national form with a slash after the area code](tel-link-examples/friseur-haarscharf-view.png) | ![tap: Germany, national form with a slash after the area code](tel-link-examples/friseur-haarscharf-tap.png) | ![long-press: Germany, national form with a slash after the area code](tel-link-examples/friseur-haarscharf-longpress.png) |
+| ![view: National form with a slash after the area code](tel-link-examples/v-0022-view.png) | ![tap: National form with a slash after the area code](tel-link-examples/v-0022-tap.png) | ![long-press: National form with a slash after the area code](tel-link-examples/v-0022-longpress.png) |
 
-## Germany, national form, only digits
+## National form, only digits
 
 - Stored: `tel:03023125567`
 - Linked: no link
@@ -111,9 +111,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, national form, only digits](tel-link-examples/baeckerei-korn-view.png) | ![tap: Germany, national form, only digits](tel-link-examples/baeckerei-korn-tap.png) | ![long-press: Germany, national form, only digits](tel-link-examples/baeckerei-korn-longpress.png) |
+| ![view: National form, only digits](tel-link-examples/v-0095-view.png) | ![tap: National form, only digits](tel-link-examples/v-0095-tap.png) | ![long-press: National form, only digits](tel-link-examples/v-0095-longpress.png) |
 
-## Germany, written with the international call prefix 00
+## Written with the international call prefix 00
 
 - Stored: `tel:00493023125567`
 - Linked: no link
@@ -123,9 +123,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, written with the international call prefix 00](tel-link-examples/nachbar-sued-view.png) | ![tap: Germany, written with the international call prefix 00](tel-link-examples/nachbar-sued-tap.png) | ![long-press: Germany, written with the international call prefix 00](tel-link-examples/nachbar-sued-longpress.png) |
+| ![view: Written with the international call prefix 00](tel-link-examples/v-0122-view.png) | ![tap: Written with the international call prefix 00](tel-link-examples/v-0122-tap.png) | ![long-press: Written with the international call prefix 00](tel-link-examples/v-0122-longpress.png) |
 
-## Germany, national form with the area code in brackets and a space
+## National form with the area code in brackets and a space
 
 - Stored: `tel:(030) 23125567`
 - Linked: no link
@@ -135,9 +135,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, national form with the area code in brackets and a space](tel-link-examples/zahnarzt-lachen-view.png) | ![tap: Germany, national form with the area code in brackets and a space](tel-link-examples/zahnarzt-lachen-tap.png) | ![long-press: Germany, national form with the area code in brackets and a space](tel-link-examples/zahnarzt-lachen-longpress.png) |
+| ![view: National form with the area code in brackets and a space](tel-link-examples/v-0126-view.png) | ![tap: National form with the area code in brackets and a space](tel-link-examples/v-0126-tap.png) | ![long-press: National form with the area code in brackets and a space](tel-link-examples/v-0126-longpress.png) |
 
-## Germany, international form with the trunk zero kept after the country code
+## International form with the trunk zero kept after the country code
 
 - Stored: `tel:+49030231255567`
 - Linked: `+49030231255567`
@@ -147,9 +147,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Germany, international form with the trunk zero kept after the country code](tel-link-examples/kanzlei-recht-und-ordnung-view.png) | ![tap: Germany, international form with the trunk zero kept after the country code](tel-link-examples/kanzlei-recht-und-ordnung-tap.png) | ![long-press: Germany, international form with the trunk zero kept after the country code](tel-link-examples/kanzlei-recht-und-ordnung-longpress.png) |
+| ![view: International form with the trunk zero kept after the country code](tel-link-examples/v-0125-view.png) | ![tap: International form with the trunk zero kept after the country code](tel-link-examples/v-0125-tap.png) | ![long-press: International form with the trunk zero kept after the country code](tel-link-examples/v-0125-longpress.png) |
 
-## USA, international form with hyphens
+## International form with hyphens, the number in groups of three, three and four digits
 
 - Stored: `tel:+1-201-555-0123`
 - Linked: `+1-201-555-0123`
@@ -159,9 +159,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: USA, international form with hyphens](tel-link-examples/pizzeria-bella-roma-new-jersey-view.png) | ![tap: USA, international form with hyphens](tel-link-examples/pizzeria-bella-roma-new-jersey-tap.png) | ![long-press: USA, international form with hyphens](tel-link-examples/pizzeria-bella-roma-new-jersey-longpress.png) |
+| ![view: International form with hyphens, the number in groups of three, three and four digits](tel-link-examples/v-0011-view.png) | ![tap: International form with hyphens, the number in groups of three, three and four digits](tel-link-examples/v-0011-tap.png) | ![long-press: International form with hyphens, the number in groups of three, three and four digits](tel-link-examples/v-0011-longpress.png) |
 
-## USA, international form with the area code in brackets and spaces
+## International form with the area code in brackets and spaces
 
 - Stored: `tel:+1 (201) 555-0100`
 - Linked: `+1`
@@ -171,7 +171,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: USA, international form with the area code in brackets and spaces](tel-link-examples/diner-route-nine-view.png) | ![tap: USA, international form with the area code in brackets and spaces](tel-link-examples/diner-route-nine-tap.png) | ![long-press: USA, international form with the area code in brackets and spaces](tel-link-examples/diner-route-nine-longpress.png) |
+| ![view: International form with the area code in brackets and spaces](tel-link-examples/v-0024-view.png) | ![tap: International form with the area code in brackets and spaces](tel-link-examples/v-0024-tap.png) | ![long-press: International form with the area code in brackets and spaces](tel-link-examples/v-0024-longpress.png) |
 
 ## An extension carried as a parameter of the link
 
@@ -183,7 +183,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An extension carried as a parameter of the link](tel-link-examples/switchboard-with-extension-view.png) | ![tap: An extension carried as a parameter of the link](tel-link-examples/switchboard-with-extension-tap.png) | ![long-press: An extension carried as a parameter of the link](tel-link-examples/switchboard-with-extension-longpress.png) |
+| ![view: An extension carried as a parameter of the link](tel-link-examples/v-0087-view.png) | ![tap: An extension carried as a parameter of the link](tel-link-examples/v-0087-tap.png) | ![long-press: An extension carried as a parameter of the link](tel-link-examples/v-0087-longpress.png) |
 
 ## An ISDN subaddress carried as a parameter of the link
 
@@ -195,7 +195,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An ISDN subaddress carried as a parameter of the link](tel-link-examples/hospital-desk-with-subaddress-view.png) | ![tap: An ISDN subaddress carried as a parameter of the link](tel-link-examples/hospital-desk-with-subaddress-tap.png) | ![long-press: An ISDN subaddress carried as a parameter of the link](tel-link-examples/hospital-desk-with-subaddress-longpress.png) |
+| ![view: An ISDN subaddress carried as a parameter of the link](tel-link-examples/v-0088-view.png) | ![tap: An ISDN subaddress carried as a parameter of the link](tel-link-examples/v-0088-tap.png) | ![long-press: An ISDN subaddress carried as a parameter of the link](tel-link-examples/v-0088-longpress.png) |
 
 ## A comma after the number: a pause, then the extension digits
 
@@ -207,7 +207,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A comma after the number: a pause, then the extension digits](tel-link-examples/office-with-pause-and-extension-view.png) | ![tap: A comma after the number: a pause, then the extension digits](tel-link-examples/office-with-pause-and-extension-tap.png) | ![long-press: A comma after the number: a pause, then the extension digits](tel-link-examples/office-with-pause-and-extension-longpress.png) |
+| ![view: A comma after the number: a pause, then the extension digits](tel-link-examples/v-0123-view.png) | ![tap: A comma after the number: a pause, then the extension digits](tel-link-examples/v-0123-tap.png) | ![long-press: A comma after the number: a pause, then the extension digits](tel-link-examples/v-0123-longpress.png) |
 
 ## An extension written as a last group of the number
 
@@ -219,7 +219,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An extension written as a last group of the number](tel-link-examples/office-extension-with-hyphens-view.png) | ![tap: An extension written as a last group of the number](tel-link-examples/office-extension-with-hyphens-tap.png) | ![long-press: An extension written as a last group of the number](tel-link-examples/office-extension-with-hyphens-longpress.png) |
+| ![view: An extension written as a last group of the number](tel-link-examples/v-0124-view.png) | ![tap: An extension written as a last group of the number](tel-link-examples/v-0124-tap.png) | ![long-press: An extension written as a last group of the number](tel-link-examples/v-0124-longpress.png) |
 
 ## A number with an extension inside a sentence
 
@@ -231,7 +231,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number with an extension inside a sentence](tel-link-examples/sentence-with-extension-view.png) | ![tap: A number with an extension inside a sentence](tel-link-examples/sentence-with-extension-tap.png) | ![long-press: A number with an extension inside a sentence](tel-link-examples/sentence-with-extension-longpress.png) |
+| ![view: A number with an extension inside a sentence](tel-link-examples/v-0090-view.png) | ![tap: A number with an extension inside a sentence](tel-link-examples/v-0090-tap.png) | ![long-press: A number with an extension inside a sentence](tel-link-examples/v-0090-longpress.png) |
 
 ## Both parameters in one link: not allowed by the standard
 
@@ -243,7 +243,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Both parameters in one link: not allowed by the standard](tel-link-examples/extension-and-subaddress-view.png) | ![tap: Both parameters in one link: not allowed by the standard](tel-link-examples/extension-and-subaddress-tap.png) | ![long-press: Both parameters in one link: not allowed by the standard](tel-link-examples/extension-and-subaddress-longpress.png) |
+| ![view: Both parameters in one link: not allowed by the standard](tel-link-examples/v-0089-view.png) | ![tap: Both parameters in one link: not allowed by the standard](tel-link-examples/v-0089-tap.png) | ![long-press: Both parameters in one link: not allowed by the standard](tel-link-examples/v-0089-longpress.png) |
 
 ## A local number with an extension and the context of its country
 
@@ -255,7 +255,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A local number with an extension and the context of its country](tel-link-examples/office-local-number-with-context-view.png) | ![tap: A local number with an extension and the context of its country](tel-link-examples/office-local-number-with-context-tap.png) | ![long-press: A local number with an extension and the context of its country](tel-link-examples/office-local-number-with-context-longpress.png) |
+| ![view: A local number with an extension and the context of its country](tel-link-examples/v-0091-view.png) | ![tap: A local number with an extension and the context of its country](tel-link-examples/v-0091-tap.png) | ![long-press: A local number with an extension and the context of its country](tel-link-examples/v-0091-longpress.png) |
 
 ## A local number with the context of its country
 
@@ -267,7 +267,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A local number with the context of its country](tel-link-examples/local-number-with-context-view.png) | ![tap: A local number with the context of its country](tel-link-examples/local-number-with-context-tap.png) | ![long-press: A local number with the context of its country](tel-link-examples/local-number-with-context-longpress.png) |
+| ![view: A local number with the context of its country](tel-link-examples/v-0092-view.png) | ![tap: A local number with the context of its country](tel-link-examples/v-0092-tap.png) | ![long-press: A local number with the context of its country](tel-link-examples/v-0092-longpress.png) |
 
 ## An internal number with the domain of the company as its context
 
@@ -279,7 +279,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An internal number with the domain of the company as its context](tel-link-examples/company-internal-number-view.png) | ![tap: An internal number with the domain of the company as its context](tel-link-examples/company-internal-number-tap.png) | ![long-press: An internal number with the domain of the company as its context](tel-link-examples/company-internal-number-longpress.png) |
+| ![view: An internal number with the domain of the company as its context](tel-link-examples/v-0093-view.png) | ![tap: An internal number with the domain of the company as its context](tel-link-examples/v-0093-tap.png) | ![long-press: An internal number with the domain of the company as its context](tel-link-examples/v-0093-longpress.png) |
 
 ## An emergency number with the context of its country
 
@@ -291,9 +291,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An emergency number with the context of its country](tel-link-examples/emergency-number-with-context-view.png) | ![tap: An emergency number with the context of its country](tel-link-examples/emergency-number-with-context-tap.png) | ![long-press: An emergency number with the context of its country](tel-link-examples/emergency-number-with-context-longpress.png) |
+| ![view: An emergency number with the context of its country](tel-link-examples/v-0094-view.png) | ![tap: An emergency number with the context of its country](tel-link-examples/v-0094-tap.png) | ![long-press: An emergency number with the context of its country](tel-link-examples/v-0094-longpress.png) |
 
-## The European emergency number, written alone
+## The three-digit emergency number 112, written alone
 
 - Stored: `tel:112`
 - Linked: no link
@@ -303,9 +303,9 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: The European emergency number, written alone](tel-link-examples/emergency-number-europe-view.png) | ![tap: The European emergency number, written alone](tel-link-examples/emergency-number-europe-tap.png) | ![long-press: The European emergency number, written alone](tel-link-examples/emergency-number-europe-longpress.png) |
+| ![view: The three-digit emergency number 112, written alone](tel-link-examples/v-0096-view.png) | ![tap: The three-digit emergency number 112, written alone](tel-link-examples/v-0096-tap.png) | ![long-press: The three-digit emergency number 112, written alone](tel-link-examples/v-0096-longpress.png) |
 
-## The emergency number of the USA, written alone
+## The three-digit emergency number 911, written alone
 
 - Stored: `tel:911`
 - Linked: no link
@@ -315,7 +315,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: The emergency number of the USA, written alone](tel-link-examples/emergency-number-usa-view.png) | ![tap: The emergency number of the USA, written alone](tel-link-examples/emergency-number-usa-tap.png) | ![long-press: The emergency number of the USA, written alone](tel-link-examples/emergency-number-usa-longpress.png) |
+| ![view: The three-digit emergency number 911, written alone](tel-link-examples/v-0097-view.png) | ![tap: The three-digit emergency number 911, written alone](tel-link-examples/v-0097-tap.png) | ![long-press: The three-digit emergency number 911, written alone](tel-link-examples/v-0097-longpress.png) |
 
 ## A four digit service number, written alone
 
@@ -327,7 +327,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A four digit service number, written alone](tel-link-examples/short-number-view.png) | ![tap: A four digit service number, written alone](tel-link-examples/short-number-tap.png) | ![long-press: A four digit service number, written alone](tel-link-examples/short-number-longpress.png) |
+| ![view: A four digit service number, written alone](tel-link-examples/v-0098-view.png) | ![tap: A four digit service number, written alone](tel-link-examples/v-0098-tap.png) | ![long-press: A four digit service number, written alone](tel-link-examples/v-0098-longpress.png) |
 
 ## A number inside text, followed by opening hours in brackets
 
@@ -339,7 +339,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number inside text, followed by opening hours in brackets](tel-link-examples/hotline-with-opening-hours-view.png) | ![tap: A number inside text, followed by opening hours in brackets](tel-link-examples/hotline-with-opening-hours-tap.png) | ![long-press: A number inside text, followed by opening hours in brackets](tel-link-examples/hotline-with-opening-hours-longpress.png) |
+| ![view: A number inside text, followed by opening hours in brackets](tel-link-examples/v-0038-view.png) | ![tap: A number inside text, followed by opening hours in brackets](tel-link-examples/v-0038-tap.png) | ![long-press: A number inside text, followed by opening hours in brackets](tel-link-examples/v-0038-longpress.png) |
 
 ## Two numbers in one field, each with its label
 
@@ -351,7 +351,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Two numbers in one field, each with its label](tel-link-examples/two-numbers-office-and-mobile-view.png) | ![tap: Two numbers in one field, each with its label](tel-link-examples/two-numbers-office-and-mobile-tap.png) | ![long-press: Two numbers in one field, each with its label](tel-link-examples/two-numbers-office-and-mobile-longpress.png) |
+| ![view: Two numbers in one field, each with its label](tel-link-examples/v-0043-view.png) | ![tap: Two numbers in one field, each with its label](tel-link-examples/v-0043-tap.png) | ![long-press: Two numbers in one field, each with its label](tel-link-examples/v-0043-longpress.png) |
 
 ## A number followed by a web address
 
@@ -363,7 +363,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number followed by a web address](tel-link-examples/number-then-web-address-view.png) | ![tap: A number followed by a web address](tel-link-examples/number-then-web-address-tap.png) | ![long-press: A number followed by a web address](tel-link-examples/number-then-web-address-longpress.png) |
+| ![view: A number followed by a web address](tel-link-examples/v-0045-view.png) | ![tap: A number followed by a web address](tel-link-examples/v-0045-tap.png) | ![long-press: A number followed by a web address](tel-link-examples/v-0045-longpress.png) |
 
 ## A web address followed by a number
 
@@ -375,7 +375,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A web address followed by a number](tel-link-examples/web-address-then-number-view.png) | ![tap: A web address followed by a number](tel-link-examples/web-address-then-number-tap.png) | ![long-press: A web address followed by a number](tel-link-examples/web-address-then-number-longpress.png) |
+| ![view: A web address followed by a number](tel-link-examples/v-0044-view.png) | ![tap: A web address followed by a number](tel-link-examples/v-0044-tap.png) | ![long-press: A web address followed by a number](tel-link-examples/v-0044-longpress.png) |
 
 ## An e-mail address followed by a number
 
@@ -387,7 +387,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An e-mail address followed by a number](tel-link-examples/number-after-e-mail-address-view.png) | ![tap: An e-mail address followed by a number](tel-link-examples/number-after-e-mail-address-tap.png) | ![long-press: An e-mail address followed by a number](tel-link-examples/number-after-e-mail-address-longpress.png) |
+| ![view: An e-mail address followed by a number](tel-link-examples/v-0046-view.png) | ![tap: An e-mail address followed by a number](tel-link-examples/v-0046-tap.png) | ![long-press: An e-mail address followed by a number](tel-link-examples/v-0046-longpress.png) |
 
 ## A number inside a short sentence
 
@@ -399,7 +399,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number inside a short sentence](tel-link-examples/call-now-view.png) | ![tap: A number inside a short sentence](tel-link-examples/call-now-tap.png) | ![long-press: A number inside a short sentence](tel-link-examples/call-now-longpress.png) |
+| ![view: A number inside a short sentence](tel-link-examples/v-0037-view.png) | ![tap: A number inside a short sentence](tel-link-examples/v-0037-tap.png) | ![long-press: A number inside a short sentence](tel-link-examples/v-0037-longpress.png) |
 
 ## A number in round brackets
 
@@ -411,7 +411,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number in round brackets](tel-link-examples/number-in-brackets-view.png) | ![tap: A number in round brackets](tel-link-examples/number-in-brackets-tap.png) | ![long-press: A number in round brackets](tel-link-examples/number-in-brackets-longpress.png) |
+| ![view: A number in round brackets](tel-link-examples/v-0031-view.png) | ![tap: A number in round brackets](tel-link-examples/v-0031-tap.png) | ![long-press: A number in round brackets](tel-link-examples/v-0031-longpress.png) |
 
 ## A number in quotation marks
 
@@ -423,7 +423,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number in quotation marks](tel-link-examples/number-in-quotation-marks-view.png) | ![tap: A number in quotation marks](tel-link-examples/number-in-quotation-marks-tap.png) | ![long-press: A number in quotation marks](tel-link-examples/number-in-quotation-marks-longpress.png) |
+| ![view: A number in quotation marks](tel-link-examples/v-0032-view.png) | ![tap: A number in quotation marks](tel-link-examples/v-0032-tap.png) | ![long-press: A number in quotation marks](tel-link-examples/v-0032-longpress.png) |
 
 ## A number at the end of a sentence
 
@@ -435,7 +435,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number at the end of a sentence](tel-link-examples/number-with-full-stop-view.png) | ![tap: A number at the end of a sentence](tel-link-examples/number-with-full-stop-tap.png) | ![long-press: A number at the end of a sentence](tel-link-examples/number-with-full-stop-longpress.png) |
+| ![view: A number at the end of a sentence](tel-link-examples/v-0028-view.png) | ![tap: A number at the end of a sentence](tel-link-examples/v-0028-tap.png) | ![long-press: A number at the end of a sentence](tel-link-examples/v-0028-longpress.png) |
 
 ## A number followed by a comma in a list
 
@@ -447,7 +447,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number followed by a comma in a list](tel-link-examples/number-with-comma-view.png) | ![tap: A number followed by a comma in a list](tel-link-examples/number-with-comma-tap.png) | ![long-press: A number followed by a comma in a list](tel-link-examples/number-with-comma-longpress.png) |
+| ![view: A number followed by a comma in a list](tel-link-examples/v-0029-view.png) | ![tap: A number followed by a comma in a list](tel-link-examples/v-0029-tap.png) | ![long-press: A number followed by a comma in a list](tel-link-examples/v-0029-longpress.png) |
 
 ## A number followed by an emoji
 
@@ -459,7 +459,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number followed by an emoji](tel-link-examples/number-then-emoji-view.png) | ![tap: A number followed by an emoji](tel-link-examples/number-then-emoji-tap.png) | ![long-press: A number followed by an emoji](tel-link-examples/number-then-emoji-longpress.png) |
+| ![view: A number followed by an emoji](tel-link-examples/v-0035-view.png) | ![tap: A number followed by an emoji](tel-link-examples/v-0035-tap.png) | ![long-press: A number followed by an emoji](tel-link-examples/v-0035-longpress.png) |
 
 ## A number with a line break inside it
 
@@ -471,7 +471,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A number with a line break inside it](tel-link-examples/number-split-by-line-break-view.png) | ![tap: A number with a line break inside it](tel-link-examples/number-split-by-line-break-tap.png) | ![long-press: A number with a line break inside it](tel-link-examples/number-split-by-line-break-longpress.png) |
+| ![view: A number with a line break inside it](tel-link-examples/v-0039-view.png) | ![tap: A number with a line break inside it](tel-link-examples/v-0039-tap.png) | ![long-press: A number with a line break inside it](tel-link-examples/v-0039-longpress.png) |
 
 ## The prefix in capital letters
 
@@ -483,7 +483,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: The prefix in capital letters](tel-link-examples/upper-case-tel-view.png) | ![tap: The prefix in capital letters](tel-link-examples/upper-case-tel-tap.png) | ![long-press: The prefix in capital letters](tel-link-examples/upper-case-tel-longpress.png) |
+| ![view: The prefix in capital letters](tel-link-examples/v-0005-view.png) | ![tap: The prefix in capital letters](tel-link-examples/v-0005-tap.png) | ![long-press: The prefix in capital letters](tel-link-examples/v-0005-longpress.png) |
 
 ## The prefix with a capital first letter
 
@@ -495,7 +495,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: The prefix with a capital first letter](tel-link-examples/capitalised-tel-view.png) | ![tap: The prefix with a capital first letter](tel-link-examples/capitalised-tel-tap.png) | ![long-press: The prefix with a capital first letter](tel-link-examples/capitalised-tel-longpress.png) |
+| ![view: The prefix with a capital first letter](tel-link-examples/v-0006-view.png) | ![tap: The prefix with a capital first letter](tel-link-examples/v-0006-tap.png) | ![long-press: The prefix with a capital first letter](tel-link-examples/v-0006-longpress.png) |
 
 ## A plus and a country code, no number
 
@@ -507,7 +507,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A plus and a country code, no number](tel-link-examples/country-code-only-view.png) | ![tap: A plus and a country code, no number](tel-link-examples/country-code-only-tap.png) | ![long-press: A plus and a country code, no number](tel-link-examples/country-code-only-longpress.png) |
+| ![view: A plus and a country code, no number](tel-link-examples/v-0003-view.png) | ![tap: A plus and a country code, no number](tel-link-examples/v-0003-tap.png) | ![long-press: A plus and a country code, no number](tel-link-examples/v-0003-longpress.png) |
 
 ## More digits than a telephone number can have
 
@@ -519,7 +519,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: More digits than a telephone number can have](tel-link-examples/too-many-digits-view.png) | ![tap: More digits than a telephone number can have](tel-link-examples/too-many-digits-tap.png) | ![long-press: More digits than a telephone number can have](tel-link-examples/too-many-digits-longpress.png) |
+| ![view: More digits than a telephone number can have](tel-link-examples/v-0004-view.png) | ![tap: More digits than a telephone number can have](tel-link-examples/v-0004-tap.png) | ![long-press: More digits than a telephone number can have](tel-link-examples/v-0004-longpress.png) |
 
 ## A plus followed by zero: no country starts with 0
 
@@ -531,7 +531,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A plus followed by zero: no country starts with 0](tel-link-examples/leading-zero-country-code-view.png) | ![tap: A plus followed by zero: no country starts with 0](tel-link-examples/leading-zero-country-code-tap.png) | ![long-press: A plus followed by zero: no country starts with 0](tel-link-examples/leading-zero-country-code-longpress.png) |
+| ![view: A plus followed by zero: no country starts with 0](tel-link-examples/v-0007-view.png) | ![tap: A plus followed by zero: no country starts with 0](tel-link-examples/v-0007-tap.png) | ![long-press: A plus followed by zero: no country starts with 0](tel-link-examples/v-0007-longpress.png) |
 
 ## Two plus signs
 
@@ -543,7 +543,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: Two plus signs](tel-link-examples/double-plus-view.png) | ![tap: Two plus signs](tel-link-examples/double-plus-tap.png) | ![long-press: Two plus signs](tel-link-examples/double-plus-longpress.png) |
+| ![view: Two plus signs](tel-link-examples/v-0017-view.png) | ![tap: Two plus signs](tel-link-examples/v-0017-tap.png) | ![long-press: Two plus signs](tel-link-examples/v-0017-longpress.png) |
 
 ## The plus written as %2B, as in a web address
 
@@ -555,7 +555,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: The plus written as %2B, as in a web address](tel-link-examples/percent-encoded-plus-view.png) | ![tap: The plus written as %2B, as in a web address](tel-link-examples/percent-encoded-plus-tap.png) | ![long-press: The plus written as %2B, as in a web address](tel-link-examples/percent-encoded-plus-longpress.png) |
+| ![view: The plus written as %2B, as in a web address](tel-link-examples/v-0019-view.png) | ![tap: The plus written as %2B, as in a web address](tel-link-examples/v-0019-tap.png) | ![long-press: The plus written as %2B, as in a web address](tel-link-examples/v-0019-longpress.png) |
 
 ## The plus written as a full width character
 
@@ -567,7 +567,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: The plus written as a full width character](tel-link-examples/full-width-plus-view.png) | ![tap: The plus written as a full width character](tel-link-examples/full-width-plus-tap.png) | ![long-press: The plus written as a full width character](tel-link-examples/full-width-plus-longpress.png) |
+| ![view: The plus written as a full width character](tel-link-examples/v-0018-view.png) | ![tap: The plus written as a full width character](tel-link-examples/v-0018-tap.png) | ![long-press: The plus written as a full width character](tel-link-examples/v-0018-longpress.png) |
 
 ## An invisible control character after the number
 
@@ -579,7 +579,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: An invisible control character after the number](tel-link-examples/hidden-right-to-left-control-view.png) | ![tap: An invisible control character after the number](tel-link-examples/hidden-right-to-left-control-tap.png) | ![long-press: An invisible control character after the number](tel-link-examples/hidden-right-to-left-control-longpress.png) |
+| ![view: An invisible control character after the number](tel-link-examples/v-0099-view.png) | ![tap: An invisible control character after the number](tel-link-examples/v-0099-tap.png) | ![long-press: An invisible control character after the number](tel-link-examples/v-0099-longpress.png) |
 
 ## A no-break space inside the number
 
@@ -591,7 +591,7 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A no-break space inside the number](tel-link-examples/no-break-space-inside-view.png) | ![tap: A no-break space inside the number](tel-link-examples/no-break-space-inside-tap.png) | ![long-press: A no-break space inside the number](tel-link-examples/no-break-space-inside-longpress.png) |
+| ![view: A no-break space inside the number](tel-link-examples/v-0104-view.png) | ![tap: A no-break space inside the number](tel-link-examples/v-0104-tap.png) | ![long-press: A no-break space inside the number](tel-link-examples/v-0104-longpress.png) |
 
 ## A tab inside the number
 
@@ -603,4 +603,4 @@ The pictures behind [Tel-Link-Examples](Tel-Link-Examples). Per entry: the entry
 
 | Entry view | Tap | Long-press |
 |---|---|---|
-| ![view: A tab inside the number](tel-link-examples/tab-inside-view.png) | ![tap: A tab inside the number](tel-link-examples/tab-inside-tap.png) | ![long-press: A tab inside the number](tel-link-examples/tab-inside-longpress.png) |
+| ![view: A tab inside the number](tel-link-examples/v-0105-view.png) | ![tap: A tab inside the number](tel-link-examples/v-0105-tap.png) | ![long-press: A tab inside the number](tel-link-examples/v-0105-longpress.png) |
