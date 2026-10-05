@@ -1,6 +1,6 @@
 > **Status:** draft  
 > **Audience:** KeePassDX maintainers now; users later  
-> **Last verified:** 2026-10-03  
+> **Last verified:** 2026-10-05 (the section on the Markdown spike); the rest 2026-10-03  
 > **Issues:** fork [#2](https://github.com/cprima-forks/KeePassDX/issues/2), fork [#10](https://github.com/cprima-forks/KeePassDX/issues/10), fork [#13](https://github.com/cprima-forks/KeePassDX/issues/13), fork [#14](https://github.com/cprima-forks/KeePassDX/issues/14), fork [#15](https://github.com/cprima-forks/KeePassDX/issues/15)
 
 How the fork tests the `tel:` link feature: what is tested against, on which levels, in which environments, with which evidence, and when a result counts. This page holds the rules that stay the same from one iteration to the next. The plan of one iteration, the cases, the fixtures and the runs are on their own pages (see Related). The target structure of the test documentation is defined in fork issue #14.
@@ -264,6 +264,31 @@ Counted on 2026-10-03.
 - **Device level:** the last device run with the fixture, before the case format, was 27 pass, 16 fail, 7 error ([run 2026-10-03-01](Test-Evidence-2026-10-03-01-Full-Run-Flags)), in one environment. It has not been mapped to case IDs, and the sink for the verdict is not built.
 - **Defects:** D-001 to D-010 and D-017 to D-019 are open; D-011 to D-016 are withdrawn (out of scope).
 - **Not covered:** the `device` and `manual` cases, API 24 and the older `LinkifyCompat` branch, other dialers and device makers, `sms:`, `callto:`, the "Invalid URL" message.
+
+## Second use: Markdown in the notes (spike)
+
+The same four layers were used a second time, for the spike on the Notes field (upstream [#2702](https://github.com/Kunzisoft/KeePassDX/issues/2702), branch `spike/notes-markdown`, requirements in [Requirements-Notes-Markdown](Requirements-Notes-Markdown)). The owner's judgement on 2026-10-05: the unit tests, the tests on a device, the lab and the fixture held up well. This section records how they were set up and what each layer found. It is an account of one spike, not a result for the `tel:` feature.
+
+| Layer | What it was for Markdown | What it found |
+|---|---|---|
+| 1. Local tests | 65 cases in `cprima-fork/app/sharedTest/resources/markdown-cases` (one case per line), checked by `MarkdownCaseChecks` on the desktop JVM (Robolectric) and as instrumented tests on the phone. The wiring in `TextFieldView` has its own shared checks (`TextFieldViewMarkdownChecks`, 12 checks, plus 3 for Android 4.4). Two cases are known defects (table, footnote) and run in a separate class. | 63 renderer cases and 12 wiring checks pass on the desktop; on the phone 75 of 75 pass, with 1 skipped. It found that a bare web address and the Markdown links fight when upstream's link detection runs again: it removes the existing links (`linkifyingAgainRemovesTheLinksOfTheMarkdown`). |
+| 2. MarkdownLab | A debug page in the same debug app. It renders a case by an intent, shows the Markdown with the markers `·` (space) and `↵` (line break), the rendered text and the spans, and writes one record per case. A batch runs all cases without a screen. | It ran on API 19, 24, 28 and 33 and showed what the desktop tests cannot: on API 19 the library fails (61 of 65 cases, `java.util.function` is missing), on 24, 28 and 33 all 65 render identically. This led to the version gate (24). See [Research-Markdown-minSdk](Research-Markdown-minSdk). |
+| 3. Fixture on a device | A small database with one fictional entry (`make_markdown_example.py`, `notes-markdown-example.kdbx`), opened in the real app on the FP4; screenshots of the entry in view and in edit mode, one long picture each (`wm size 1080x6000`). | It found what no other layer could: the links did nothing when tapped (no `LinkMovementMethod`; fixed, then tel, mailto and https opened the chooser, Thunderbird and Firefox by hand), and a "Discard changes?" question on an unchanged entry, caused by the expiry time the generator wrote (not by Markdown). |
+
+What carried over from the `tel:` work:
+
+- **One data file, every layer.** The cases are data. The same JSON is read by the desktop test, the instrumented test and the lab, and the checks are in one shared place, so a case means the same thing on every layer.
+- **The platform question goes to the lab, not to the simulation.** The rule of the evidence ladder held again: Robolectric cannot show a class that the real Android lacks, so the proof for API 19 is the lab batch on a real emulator, not the Robolectric test on Android 4.4.
+- **Known defects stay visible.** The two known-defect cases run in their own class, which is left out by default.
+- **Observations, not a verdict, in the lab.** The lab records and shows; the pass and fail stay in layer 1.
+
+What did not hold or was not done:
+
+- The instrumented runner (`AndroidJUnitRunner`) does not start on API 19 (`androidx.tracing.Trace`), and Gradle waited without a message; the lab batch is the way to run the cases there.
+- API 20 to 23, 25 to 27 and 29 to 32 were not run.
+- The tap on a link was tried by hand on the phone; it is not automated. What selecting and copying text in the rendered note gives is not tested (MX-007).
+- The screenshots of the real app need its screenshot setting switched on.
+- The size limits of the renderer are placeholders until MX-010 measures them.
 
 ## Related
 
