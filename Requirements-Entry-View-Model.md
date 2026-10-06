@@ -1,6 +1,6 @@
 > **Status:** draft  
 > **Audience:** the owner of this fork, for review; upstream later  
-> **Last verified:** 2026-10-05  
+> **Last verified:** 2026-10-06  
 > **Issues:** none yet (no fork issue and no upstream issue for this spike)
 
 What a view model between an entry and the entry screen of KeePassDX should do, and what the spike leaves out. This is a spike: it asks whether the idea fits, and it does not propose a pull request. Nothing here is implemented.
@@ -80,6 +80,9 @@ These hold for the whole spike. A result that breaks one is a defect, never a ch
 | VM-040 | The view model is a plain data tree: `RenderedRecord(title, sections)`, `RenderedSection(label, rows)`, `RenderedRow(attribute, label, value, copy, multiline)`, `RenderedValue = Text \| Protected \| Link`. The names are illustrative. It contains no Android class. | Proposal | in |
 | VM-042 | Reveal and copy of a protected value use the existing path (`requestChangeFieldProtection`, `requestCopyField`, the gate for copying protected fields), not the view model. | Upstream; Owner | in |
 | VM-043 | A test fails if a known secret string occurs anywhere in the serialised view model. It runs over every case. | Owner | in |
+| VM-044 | **Edit mode.** The builder can make a second view model for editing. It lists the properties that have no value yet, because an input needs a row. Each row has the kind of input (text, multiline, date, secret) taken from the schema and the style, and a marker when the schema requires the property. | Owner | in |
+| VM-045 | The edit screen of the spike changes an in-memory copy of the record only. Nothing is written back to any store. After every change the findings are shown again. | Owner | in |
+| VM-046 | A secret input shows its text from the record layer, not from the view model, so VM-041 holds in the edit mode too. **This is Claude's choice, not yet confirmed by the owner;** the alternative is an edit view model that holds the value, which weakens VM-041. | Claude (to confirm) | in |
 
 ### 2.6 Relation to the existing templates
 
@@ -93,7 +96,7 @@ These hold for the whole spike. A result that breaks one is a defect, never a ch
 
 | ID | What is required | Basis | Scope |
 |---|---|---|:---:|
-| VM-060 | A debug page ("ViewModelLab", in the same debug app, no launcher entry, like the MarkdownLab) shows, for one case: the stored fields, the normalised record, the validation result, the view model as text, and the rendered view. | Owner | in |
+| VM-060 | A debug page ("ViewModelLab", in the same debug app, no launcher entry, like the MarkdownLab) shows, for one case, in this order: the rendered view, the rendered edit, and the technical blocks (the stored fields, the normalised record, the view model as text in both modes). | Owner | in |
 | VM-061 | The real entry screen is **not changed** in the spike. | Owner | in |
 | VM-062 | Schemas and styles are files (test resources) first. Packaging in the database comes later and is not part of the spike. | Owner | in |
 | VM-063 | A new dependency (a JSON Schema library) needs the maintainers' approval upstream (CONTRIBUTING). In the spike it is allowed, and its licence, size and the lowest Android version it runs on are measured (VX-007). | CONTRIBUTING; Owner | in |
@@ -120,7 +123,7 @@ The result of an experiment is an observation. The last column names what it inf
 | **VX-004** (pass or fail) | A hostile entry: an unknown `_schema`, a schema that cannot be read, a recursive `$ref`, a malformed JSON text, a huge JSON text, a protected property that the schema does not mark. Pass: the entry is shown, nothing crashes, the problem is listed, and no secret leaks. | VM-014, VM-015, VM-041 |
 | VX-005 | The view model of a protected property in four forms (text, JSON, Markdown, `toString`). Does any form contain the secret? | VM-041, VM-043 |
 | VX-006 | The time to build the view model for 1,000 entries, on the FP4 and on an emulator, with and without the validation. | VM-012 |
-| **VX-007** (the library test, a checklist; see section 6) | OptimumCode `json-schema-validator` 0.5.5 against the **real** files: load the real `types.schema.json` and one real entity schema and register both explicitly; validate valid and invalid samples through `$ref`; run `anyOf`, `dependentRequired` and `if` / `else`; check that `pattern` behaves the same on Android; read the error object (instance path, schema path, failing keyword); check whether the failing schema location is enough to find the `x-pdh-level` next to it; run on API 19, 24, 28 and the current version; record the size added to the APK and the dependencies. | VM-012, VM-063 |
+| **VX-007** (the library test, a checklist; result in section 6) | OptimumCode `json-schema-validator` against the **real** files: load the real `types.schema.json` and the entity schemas and register them explicitly; validate valid and invalid samples through `$ref`; run `anyOf`, `dependentRequired` and `if` / `else`; check that `pattern` behaves the same on Android; read the error object; check whether the failing schema location is enough to find the `x-pdh-level` next to it; run on API 19, 24, 28 and the current version; record the size added to the APK and the dependencies. | VM-012, VM-063 |
 | VX-008 | A `{REF:...}` value and an `x-pdh-link` value, each on its own: what the record and the view model contain. | VM-022, VM-023 |
 | VX-009 | An entry with both `_schema` and `_etm_template_uuid`: what each path shows, and what a person would expect. | VM-052 |
 
@@ -137,25 +140,31 @@ Taken from the owner's review of the first draft, 2026-10-05.
 | Several entity types | the order of `_schema`; a repeated property is shown once, the first style entry wins (VM-033) |
 | Schema and style files of the proposal | the real files are to be used, not made-up equivalents |
 | Page name | `Requirements-Entry-View-Model` |
+| Secrets in the edit mode | Claude's choice, to be confirmed: shown from the record layer (VM-046) |
 
 ## 5. The real schema and style files
 
-Found at `D:\github.com\practical-digital-housekeeping\cprima-pdh\schemas` (read 2026-10-05, 8 files): `types.schema.json` (value types), `catalogs/default.json` (the entity types, pinned to exact versions, `unknown_attributes: warn`), and per entity type a `.schema.json` and a `.render.json` for `bank-account@0`, `online-account@0` and `wifi-access-point@0`. Each file says it is licensed CC-BY-4.0.
+Found at `D:\github.com\practical-digital-housekeeping\cprima-pdh\schemas`. The folder grows: on 2026-10-05 it held 3 entity types, a few hours later 12, and on 2026-10-06 (read again for this page) **19**. Counts below are from that last reading. It holds `types.schema.json` (16 value types), `catalogs/default.json` (the entity types, pinned to exact versions, `unknown_attributes: warn`), and per entity type one `.schema.json` and one `.render.json`: 19 and 19, 40 JSON files in all. Each file says it is licensed CC-BY-4.0.
+
+**The 19 entity types** (all version 0): api-credential, bank-account, bank-card, contract, credit-card, device, device-account, fido2, hsm, identity-document, keypair, membership, online-account, openwrt-device, organization, person, sim-card, software-license, wifi-access-point. Together they define **53 unique property names**.
 
 What the files use, counted by a text search:
 
 | Used | How often |
 |---|---|
-| `$ref` to `types.schema.json`, `pattern`, `enum`, `format`, `required`, `type` | in every schema |
-| `allOf` with `anyOf`, `dependentRequired`, `if` / `else` | online account, Wi-Fi access point |
-| `x-pdh-protected` | 7 |
-| `x-pdh-level` (`warn` or `error`, on a property or on a rule) | 5 |
-| `x-pdh-entity` | 3 (one per schema) |
-| render style: `sections`, `label`, `rows`, `attribute`, `copy`, `multiline`, `collapsed` | all three styles |
+| `$ref` to `types.schema.json`, `pattern` (15), `enum` (2), `format` (2), `required`, `type` | in the schemas |
+| `allOf` (6) with `anyOf`, `dependentRequired`, `if` / `else` | bank-card, contract, credit-card, online-account, openwrt-device, wifi-access-point have rules; `anyOf`, `dependentRequired` and `if` / `else` occur once each |
+| `x-pdh-protected` | 26 |
+| `x-pdh-level` (`warn` or `error`, on a property or on a rule) | 9 |
+| `x-pdh-entity` | 19 (one per schema) |
+| `x-pdh-link` | 2 (`contract`, targets organization and person; `device-account`, target device) |
+| `x-pdh-json-text` | 0 |
+| render style: `sections`, `label`, `rows`, `attribute`, `copy`, `multiline`, `collapsed` | in the styles |
 
 What this changes in the requirements:
 
-- **`x-pdh-link` and `x-pdh-json-text` occur in none of the three schemas.** They come from the proposal text. VM-011, VM-013 and VM-023 have no real file behind them yet. The three real types cover VM-001 to VM-004, VM-012, VM-030, VM-033 and VX-001 to VX-005.
+- **`x-pdh-link` occurs twice, `x-pdh-json-text` nowhere.** A link has a real file behind it now (`contract` points to an organization or a person, `device-account` to a device; both with `allow_self: false`), so VM-023 can be tested against it. `x-pdh-json-text` comes from the proposal text only: VM-013 has no real file behind it, and `address` is a plain multi-line string. The real types cover VM-001 to VM-004, VM-012, VM-023, VM-030, VM-033 and VX-001 to VX-005.
+- **The spike's copy is in sync** with the 19 entity types of 2026-10-06 (`cprima-fork/app/sharedTest/resources/viewmodel/schemas`, copied unchanged). A later change to the folder is not picked up by itself.
 - **VM-012 is concrete now.** A library must handle `if` / `else`, `anyOf` and `dependentRequired` inside `allOf`. A rule can carry `x-pdh-level`, so a failure is a warning or an error: the view model needs a severity per finding.
 - **The online-account schema stands for a passkey and a password rule** (a password or a passkey; a passkey has all four parts or none). That is a good case for VX-004.
 - **A rule on a property can be an `x-pdh-level` of `warn`** (for example the address of an online account should start with `https`), so "fails its schema" (VM-015) is not one state.
@@ -166,23 +175,34 @@ The same repository also holds an implementation of the pipeline (its commits de
 
 ## 6. The JSON Schema library
 
-**Candidate: OptimumCode `json-schema-validator` 0.5.5** (Kotlin, MIT, on `kotlinx.serialization` `JsonElement`; its README lists Draft 7, 2019-09 and 2020-12 and the keywords the real files use). Read from its README on 2026-10-05, **not run**. A public registry of validator libraries still lists it as an older draft, so the README is the better source, and a run on a device is required, not optional.
+**Chosen for the spike: OptimumCode `json-schema-validator` 0.3.1** (Kotlin, MIT, on `kotlinx.serialization` `JsonElement`). Version 0.5.5 was the first candidate and does not build here. The fallback `networknt/json-schema-validator` (Java, Jackson) was not tried; per the review of this page it supports Draft 2020-12 and registering schema resources, which I have not checked.
 
-**Fallback: `networknt/json-schema-validator`** (Java, Jackson). Per the review of this page it supports Draft 2020-12 and lets a caller register schema resources; I have not checked that. It brings the heavier Jackson. It is benchmarked only if the candidate fails.
+**Result of VX-007 so far (measured on the desktop JVM and on one emulator, Android 9):**
 
-**Decision procedure.** Spike the candidate first, with the real files (VX-007). Reject it only on one of these measured findings: it does not run on the Android versions in question; the relative `$ref` to `types.schema.json` cannot be resolved by registering both documents; the error locations cannot be used to find the failing rule; or the added size is not acceptable. If it fails, benchmark the fallback next. **No validator is written in the spike** (VM-012).
+| Finding | What happened |
+|---|---|
+| **0.5.5 is built with Kotlin 2.3** | upstream compiles with Kotlin 2.0.0, which cannot read that metadata (`Module was compiled with an incompatible version of Kotlin`). Version 0.3.1 depends on Kotlin 2.0.21 and builds. |
+| **The library brings `uri-kmp`, minSdk 21** | the app declares minSdk 19, and the manifest merger refuses it. For the spike the library is forced in with `tools:overrideLibrary` in a debug and a test manifest. A real gate would be API 21 or higher; Android 4.4 was not run. |
+| **A relative `$ref` is not normalised** | `../types.schema.json` resolves to `https://pdh.invalid/schemas/entities/../types.schema.json`, and the library does not remove the `..`. Registering the types file under that unresolved address works. A real project would register under the normalised `$id` if a newer version fixes it; not checked. |
+| **No failing keyword on an error** | 0.3.1 gives the schema path and the object path, not the keyword. The keyword is the last part of the schema path. |
+| **`x-pdh-level` outside the validator** | works as planned: the failing subschema is found by the schema path in the original file, and its `x-pdh-level` is read. A test shows a warning and an error for the same entry. |
+| **All 19 real schemas** | compile and validate; an empty record of each type breaks its rules, and every one renders in the edit mode with findings. A test runs over all of them. |
+| **Keywords** | `$ref`, `pattern`, `format`, `enum`, `required`, `allOf` with `anyOf`, `dependentRequired` and `if` / `else` ran without failure. |
+
+**Not measured:** Android 4.4, 7.0 and 13 (only Android 9 on an emulator), the size added to the APK, the time for a larger set of entries, the library 0.3.1 on a phone.
 
 **Two integration points.**
 
-- **Several documents.** The real schemas refer to `../types.schema.json`, and the candidate resolves no remote document. The spike must prove that both documents can be registered explicitly and that a `$ref` between them resolves. This is a behaviour of its own and is tested with a valid and an invalid sample.
+- **Several documents.** The real schemas refer to `../types.schema.json`. The spike registers the types file explicitly and the `$ref` between the documents resolves (see the table).
 - **`x-pdh-level`.** The validator does not need to understand it. The spike takes the schema path that the validator reports for a failure, looks the failing subschema up in the original schema file, and reads the `x-pdh-level` there. The severity stays outside the validator.
 
 ## 7. Still open
 
-- **A real file for `x-pdh-link` and `x-pdh-json-text`**, if VM-013 and VM-023 stay in scope.
+- **A real file for `x-pdh-json-text`**, if VM-013 stays in scope.
 - **The licence question** above.
-- **The result of VX-007.**
-- **A real file for `x-pdh-link` and `x-pdh-json-text`**, if VM-013 and VM-023 stay in scope.
+- **The rest of VX-007:** Android 4.4, 7.0 and 13, the added size and the time for many entries.
+- **VM-046:** the owner's decision on secrets in the edit mode.
+- **A real file for `x-pdh-json-text`**, if VM-013 stays in scope.
 - **The licence question** above.
 
 ## Related
